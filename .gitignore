@@ -1,0 +1,11 @@
+TPNOTE_Movies_Analytics/
+TPNOTE_Movies_Analytics.zip
+.parquet-*
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk

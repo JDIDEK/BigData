@@ -1,0 +1,9 @@
+CSV = Hive = Spark | Compter les films par année de sortie | 90 lignes
+CSV = Hive = Spark | Top 10 réalisateurs par revenu total | 10 lignes
+CSV = Hive = Spark | Top 10 réalisateurs par note moyenne | 10 lignes
+CSV = Hive = Spark | Durée moyenne des films par langue originale | 37 lignes
+CSV = Hive = Spark | Top 10 films par popularité | 10 lignes
+CSV = Hive = Spark | Répartition des films par langue originale | 37 lignes
+Nuage : 3229 coordonnées vérifiées, Pearson r = 0.705399
+HDFS/Spark : 4803 films relus, 4803 identifiants distincts
+Zeppelin : 30 paragraphes exécutés et 4 légendes documentées

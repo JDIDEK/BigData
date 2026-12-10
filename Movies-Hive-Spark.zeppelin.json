@@ -1,0 +1,1961 @@
+{
+  "paragraphs": [
+    {
+      "title": "Parties A et B · Contrôle et agrégations Hive",
+      "text": "%md\n`movies.csv` du dossier TPNOTE a la même empreinte que `movie_dataset.csv` dans HDFS. La table Hive lit une copie dédiée avec une ligne par film. La lecture Spark conserve les trois résumés multilignes du CSV original.",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:39.103",
+      "progress": 0,
+      "config": {
+        "title": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<div class=\"markdown-body\">\n<p><code>movies.csv</code> du dossier TPNOTE a la même empreinte que <code>movie_dataset.csv</code> dans HDFS. La table Hive lit une copie dédiée avec une ligne par film. La lecture Spark conserve les trois résumés multilignes du CSV original.</p>\n\n</div>"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767968_585969594",
+      "id": "paragraph_1796907767968_585969594",
+      "dateCreated": "2026-12-10 13:02:47.968",
+      "dateStarted": "2026-12-10 13:18:39.106",
+      "dateFinished": "2026-12-10 13:18:39.114",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Créer la base",
+      "text": "%hive\nCREATE DATABASE IF NOT EXISTS movies_db;",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:39.211",
+      "progress": 0,
+      "config": {
+        "title": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "Query executed successfully. Affected rows : -1\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767968_1404336396",
+      "id": "paragraph_1796907767968_1404336396",
+      "dateCreated": "2026-12-10 13:02:47.968",
+      "dateStarted": "2026-12-10 13:18:39.213",
+      "dateFinished": "2026-12-10 13:18:39.302",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Déclarer la table externe",
+      "text": "%hive\n-- Le répertoire Hive contient uniquement la copie CSV à une ligne par film.\nCREATE EXTERNAL TABLE IF NOT EXISTS movies_db.movies_raw (\n  `index` STRING,\n  budget STRING,\n  genres STRING,\n  homepage STRING,\n  id STRING,\n  keywords STRING,\n  original_language STRING,\n  original_title STRING,\n  overview STRING,\n  popularity STRING,\n  production_companies STRING,\n  production_countries STRING,\n  release_date STRING,\n  revenue STRING,\n  runtime STRING,\n  spoken_languages STRING,\n  status STRING,\n  tagline STRING,\n  title STRING,\n  vote_average STRING,\n  vote_count STRING,\n  `cast` STRING,\n  crew STRING,\n  director STRING\n)\nROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'\nSTORED AS TEXTFILE\nLOCATION 'hdfs://namenode:9000/user/maria_dev/datasets/movies_hive'\nTBLPROPERTIES ('skip.header.line.count' = '1');",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:39.318",
+      "progress": 0,
+      "config": {
+        "title": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "Query executed successfully. Affected rows : -1\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767969_832733453",
+      "id": "paragraph_1796907767969_832733453",
+      "dateCreated": "2026-12-10 13:02:47.969",
+      "dateStarted": "2026-12-10 13:18:39.321",
+      "dateFinished": "2026-12-10 13:18:39.375",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Vérifier le nombre de films",
+      "text": "%hive\nSELECT COUNT(*) AS nb_films\nFROM movies_db.movies_raw;",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:39.426",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "nb_films": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "nb_films\n4803\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767969_1050523210",
+      "id": "paragraph_1796907767969_1050523210",
+      "dateCreated": "2026-12-10 13:02:47.969",
+      "dateStarted": "2026-12-10 13:18:39.428",
+      "dateFinished": "2026-12-10 13:18:40.713",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Afficher cinq films",
+      "text": "%hive\nSELECT title, director, release_date, original_language\nFROM movies_db.movies_raw\nLIMIT 5;",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:40.733",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "title": "string",
+                      "director": "string",
+                      "release_date": "string",
+                      "original_language": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "title\tdirector\trelease_date\toriginal_language\nAvatar\tJames Cameron\t2009-12-10\ten\nPirates of the Caribbean: At World's End\tGore Verbinski\t2007-05-19\ten\nSpectre\tSam Mendes\t2015-10-26\ten\nThe Dark Knight Rises\tChristopher Nolan\t2012-07-16\ten\nJohn Carter\tAndrew Stanton\t2012-03-07\ten\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767969_787098722",
+      "id": "paragraph_1796907767969_787098722",
+      "dateCreated": "2026-12-10 13:02:47.969",
+      "dateStarted": "2026-12-10 13:18:40.736",
+      "dateFinished": "2026-12-10 13:18:40.838",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Contrôler le schéma Hive",
+      "text": "%hive\nDESCRIBE movies_db.movies_raw;",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:40.940",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "col_name": "string",
+                      "data_type": "string",
+                      "comment": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "col_name\tdata_type\tcomment\nindex\tstring\tfrom deserializer\nbudget\tstring\tfrom deserializer\ngenres\tstring\tfrom deserializer\nhomepage\tstring\tfrom deserializer\nid\tstring\tfrom deserializer\nkeywords\tstring\tfrom deserializer\noriginal_language\tstring\tfrom deserializer\noriginal_title\tstring\tfrom deserializer\noverview\tstring\tfrom deserializer\npopularity\tstring\tfrom deserializer\nproduction_companies\tstring\tfrom deserializer\nproduction_countries\tstring\tfrom deserializer\nrelease_date\tstring\tfrom deserializer\nrevenue\tstring\tfrom deserializer\nruntime\tstring\tfrom deserializer\nspoken_languages\tstring\tfrom deserializer\nstatus\tstring\tfrom deserializer\ntagline\tstring\tfrom deserializer\ntitle\tstring\tfrom deserializer\nvote_average\tstring\tfrom deserializer\nvote_count\tstring\tfrom deserializer\ncast\tstring\tfrom deserializer\ncrew\tstring\tfrom deserializer\ndirector\tstring\tfrom deserializer\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767969_1112291754",
+      "id": "paragraph_1796907767969_1112291754",
+      "dateCreated": "2026-12-10 13:02:47.969",
+      "dateStarted": "2026-12-10 13:18:40.942",
+      "dateFinished": "2026-12-10 13:18:41.007",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Quantifier les valeurs manquantes et les zéros",
+      "text": "%hive\nSELECT COUNT(CASE WHEN director IS NULL OR TRIM(director) = '' THEN 1 END) AS realisateurs_manquants,\n       COUNT(CASE WHEN release_date IS NULL OR TRIM(release_date) = '' THEN 1 END) AS dates_manquantes,\n       COUNT(CASE WHEN runtime IS NULL OR TRIM(runtime) = '' THEN 1 END) AS durees_manquantes,\n       COUNT(CASE WHEN CAST(runtime AS DECIMAL(6,2)) = 0 THEN 1 END) AS durees_zero,\n       COUNT(CASE WHEN CAST(budget AS BIGINT) = 0 THEN 1 END) AS budgets_zero,\n       COUNT(CASE WHEN CAST(revenue AS BIGINT) = 0 THEN 1 END) AS revenus_zero,\n       COUNT(CASE WHEN CAST(vote_count AS INT) = 0 THEN 1 END) AS films_sans_vote\nFROM movies_db.movies_raw;",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:41.049",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "realisateurs_manquants": "string",
+                      "dates_manquantes": "string",
+                      "durees_manquantes": "string",
+                      "durees_zero": "string",
+                      "budgets_zero": "string",
+                      "revenus_zero": "string",
+                      "films_sans_vote": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "realisateurs_manquants\tdates_manquantes\tdurees_manquantes\tdurees_zero\tbudgets_zero\trevenus_zero\tfilms_sans_vote\n30\t1\t2\t35\t1037\t1427\t62\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767969_2135973412",
+      "id": "paragraph_1796907767969_2135973412",
+      "dateCreated": "2026-12-10 13:02:47.969",
+      "dateStarted": "2026-12-10 13:18:41.051",
+      "dateFinished": "2026-12-10 13:18:42.286",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Compter les films par année de sortie",
+      "text": "%hive\nSELECT YEAR(CAST(release_date AS DATE)) AS annee, COUNT(*) AS nb_films\nFROM movies_db.movies_raw\nWHERE release_date <> '' AND CAST(release_date AS DATE) IS NOT NULL\nGROUP BY YEAR(CAST(release_date AS DATE))\nORDER BY annee;",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:42.357",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "annee": "string",
+                      "nb_films": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "annee\tnb_films\n1916\t1\n1925\t1\n1927\t1\n1929\t2\n1930\t1\n1932\t1\n1933\t2\n1934\t1\n1935\t1\n1936\t2\n1937\t2\n1938\t2\n1939\t3\n1940\t5\n1941\t1\n1942\t2\n1944\t2\n1945\t4\n1946\t3\n1947\t3\n1948\t3\n1949\t2\n1950\t1\n1951\t3\n1952\t4\n1953\t4\n1954\t4\n1955\t2\n1956\t3\n1957\t2\n1958\t1\n1959\t3\n1960\t3\n1961\t5\n1962\t7\n1963\t8\n1964\t10\n1965\t8\n1966\t6\n1967\t4\n1968\t10\n1969\t10\n1970\t12\n1971\t10\n1972\t9\n1973\t9\n1974\t8\n1975\t6\n1976\t9\n1977\t16\n1978\t14\n1979\t16\n1980\t22\n1981\t33\n1982\t24\n1983\t23\n1984\t28\n1985\t28\n1986\t26\n1987\t31\n1988\t31\n1989\t32\n1990\t29\n1991\t30\n1992\t34\n1993\t47\n1994\t55\n1995\t70\n1996\t97\n1997\t112\n1998\t133\n1999\t171\n2000\t166\n2001\t183\n2002\t203\n2003\t169\n2004\t204\n2005\t217\n2006\t237\n2007\t195\n2008\t227\n2009\t247\n2010\t225\n2011\t223\n2012\t208\n2013\t231\n2014\t238\n2015\t216\n2016\t104\n2017\t1\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767969_697818821",
+      "id": "paragraph_1796907767969_697818821",
+      "dateCreated": "2026-12-10 13:02:47.969",
+      "dateStarted": "2026-12-10 13:18:42.359",
+      "dateFinished": "2026-12-10 13:18:44.689",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Top 10 réalisateurs par revenu total",
+      "text": "%hive\nSELECT TRIM(director) AS realisateur,\n       SUM(CAST(revenue AS BIGINT)) AS revenu_total,\n       COUNT(*) AS nb_films_avec_revenu\nFROM movies_db.movies_raw\nWHERE TRIM(director) <> '' AND CAST(revenue AS BIGINT) > 0\nGROUP BY TRIM(director)\nORDER BY revenu_total DESC, realisateur\nLIMIT 10;",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:44.768",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "realisateur": "string",
+                      "revenu_total": "string",
+                      "nb_films_avec_revenu": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "realisateur\trevenu_total\tnb_films_avec_revenu\nSteven Spielberg\t9147393164\t27\nPeter Jackson\t6498642820\t9\nJames Cameron\t5883569439\t7\nMichael Bay\t5832524638\t12\nChristopher Nolan\t4227483234\t8\nChris Columbus\t3725631503\t9\nRobert Zemeckis\t3590622002\t13\nGeorge Lucas\t3339113893\t5\nTim Burton\t3337418241\t14\nRidley Scott\t3189557997\t16\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767970_105094721",
+      "id": "paragraph_1796907767970_105094721",
+      "dateCreated": "2026-12-10 13:02:47.970",
+      "dateStarted": "2026-12-10 13:18:44.770",
+      "dateFinished": "2026-12-10 13:18:47.086",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Top 10 réalisateurs par note moyenne",
+      "text": "%hive\n-- Un film doit avoir 500 votes et chaque réalisateur au moins trois films admissibles.\nSELECT TRIM(director) AS realisateur,\n       ROUND(AVG(CAST(vote_average AS DECIMAL(4,2))), 2) AS note_moyenne,\n       COUNT(*) AS nb_films_notes\nFROM movies_db.movies_raw\nWHERE TRIM(director) <> '' AND CAST(vote_count AS INT) >= 500\nGROUP BY TRIM(director)\nHAVING COUNT(*) >= 3\nORDER BY note_moyenne DESC, nb_films_notes DESC, realisateur\nLIMIT 10;",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:47.176",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "realisateur": "string",
+                      "note_moyenne": "string",
+                      "nb_films_notes": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "realisateur\tnote_moyenne\tnb_films_notes\nHayao Miyazaki\t8.05\t4\nSergio Leone\t8.00\t4\nChristopher Nolan\t7.80\t8\nFrank Darabont\t7.80\t3\nQuentin Tarantino\t7.78\t8\nFrancis Ford Coppola\t7.78\t5\nStanley Kubrick\t7.76\t5\nPete Docter\t7.73\t3\nPeter Weir\t7.60\t3\nMartin Scorsese\t7.58\t11\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767970_1342681165",
+      "id": "paragraph_1796907767970_1342681165",
+      "dateCreated": "2026-12-10 13:02:47.970",
+      "dateStarted": "2026-12-10 13:18:47.178",
+      "dateFinished": "2026-12-10 13:18:49.542",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Durée moyenne des films par langue originale",
+      "text": "%hive\nSELECT original_language AS langue,\n       ROUND(AVG(CAST(runtime AS DECIMAL(6,2))), 2) AS duree_moyenne_min,\n       COUNT(*) AS nb_films_avec_duree\nFROM movies_db.movies_raw\nWHERE TRIM(original_language) <> '' AND CAST(runtime AS DECIMAL(6,2)) > 0\nGROUP BY original_language\nORDER BY nb_films_avec_duree DESC, langue;",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:49.585",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "langue": "string",
+                      "duree_moyenne_min": "string",
+                      "nb_films_avec_duree": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "langue\tduree_moyenne_min\tnb_films_avec_duree\nen\t107.26\t4471\nfr\t105.11\t70\nes\t109.09\t32\nzh\t116.07\t27\nde\t111.92\t26\nhi\t146.33\t18\nja\t122.50\t16\nit\t114.46\t13\ncn\t104.75\t12\nko\t123.73\t11\nru\t116.73\t11\npt\t109.89\t9\nda\t121.43\t7\nsv\t119.00\t5\nfa\t102.25\t4\nnl\t118.25\t4\nhe\t108.00\t3\nth\t130.33\t3\nar\t92.00\t2\ncs\t104.50\t2\nid\t108.00\t2\nro\t108.50\t2\nta\t162.50\t2\naf\t94.00\t1\nel\t94.00\t1\nhu\t140.00\t1\nis\t85.00\t1\nky\t135.00\t1\nnb\t103.00\t1\nno\t91.00\t1\npl\t80.00\t1\nps\t83.00\t1\nsl\t83.00\t1\nte\t159.00\t1\ntr\t122.00\t1\nvi\t135.00\t1\nxx\t100.00\t1\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767970_1434132763",
+      "id": "paragraph_1796907767970_1434132763",
+      "dateCreated": "2026-12-10 13:02:47.970",
+      "dateStarted": "2026-12-10 13:18:49.587",
+      "dateFinished": "2026-12-10 13:18:51.921",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Top 10 films par popularité",
+      "text": "%hive\n-- L'identifiant départage les titres identiques et les éventuels ex æquo.\nSELECT CAST(id AS BIGINT) AS id, title AS film, CAST(popularity AS DECIMAL(14,6)) AS popularite\nFROM movies_db.movies_raw\nWHERE CAST(popularity AS DECIMAL(14,6)) IS NOT NULL\nORDER BY popularite DESC, film, id\nLIMIT 10;",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:51.994",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "id": "string",
+                      "film": "string",
+                      "popularite": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "id\tfilm\tpopularite\n211672\tMinions\t875.581305\n157336\tInterstellar\t724.247784\n293660\tDeadpool\t514.569956\n118340\tGuardians of the Galaxy\t481.098624\n76341\tMad Max: Fury Road\t434.278564\n135397\tJurassic World\t418.708552\n22\tPirates of the Caribbean: The Curse of the Black Pearl\t271.972889\n119450\tDawn of the Planet of the Apes\t243.791743\n131631\tThe Hunger Games: Mockingjay - Part 1\t206.227151\n177572\tBig Hero 6\t203.734590\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767970_1689976234",
+      "id": "paragraph_1796907767970_1689976234",
+      "dateCreated": "2026-12-10 13:02:47.970",
+      "dateStarted": "2026-12-10 13:18:51.997",
+      "dateFinished": "2026-12-10 13:18:53.207",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Répartition des films par langue originale",
+      "text": "%hive\nSELECT original_language AS langue, COUNT(*) AS nb_films\nFROM movies_db.movies_raw\nWHERE TRIM(original_language) <> ''\nGROUP BY original_language\nORDER BY nb_films DESC, langue;",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:53.304",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "langue": "string",
+                      "nb_films": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "langue\tnb_films\nen\t4505\nfr\t70\nes\t32\nde\t27\nzh\t27\nhi\t19\nja\t16\nit\t14\ncn\t12\nko\t11\nru\t11\npt\t9\nda\t7\nsv\t5\nfa\t4\nnl\t4\nhe\t3\nth\t3\nar\t2\ncs\t2\nid\t2\nro\t2\nta\t2\naf\t1\nel\t1\nhu\t1\nis\t1\nky\t1\nnb\t1\nno\t1\npl\t1\nps\t1\nsl\t1\nte\t1\ntr\t1\nvi\t1\nxx\t1\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767970_1783486123",
+      "id": "paragraph_1796907767970_1783486123",
+      "dateCreated": "2026-12-10 13:02:47.970",
+      "dateStarted": "2026-12-10 13:18:53.307",
+      "dateFinished": "2026-12-10 13:18:55.687",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Interpréter les résultats Hive",
+      "text": "%md\nSteven Spielberg est premier en revenu cumulé sur 27 films à revenu positif. Hayao Miyazaki mène le classement filtré des notes. Le pic du catalogue est en 2009, la durée moyenne des films francophones est de 105,11 min et Minions arrive premier pour la popularité. PySpark reproduit ces cinq requêtes et la répartition des langues.",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:55.718",
+      "progress": 0,
+      "config": {
+        "title": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<div class=\"markdown-body\">\n<p>Steven Spielberg est premier en revenu cumulé sur 27 films à revenu positif. Hayao Miyazaki mène le classement filtré des notes. Le pic du catalogue est en 2009, la durée moyenne des films francophones est de 105,11 min et Minions arrive premier pour la popularité. PySpark reproduit ces cinq requêtes et la répartition des langues.</p>\n\n</div>"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767970_1588032688",
+      "id": "paragraph_1796907767970_1588032688",
+      "dateCreated": "2026-12-10 13:02:47.970",
+      "dateStarted": "2026-12-10 13:18:55.723",
+      "dateFinished": "2026-12-10 13:18:55.731",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Parties C et D · PySpark et graphiques",
+      "text": "%md\nLe CSV est lu avec un schéma explicite. Les dates absentes restent dans le catalogue et sont exclues de la courbe. Les durées nulles ou non positives sortent des moyennes. Le nuage retient uniquement les budgets et revenus strictement positifs.",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:55.825",
+      "progress": 0,
+      "config": {
+        "title": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<div class=\"markdown-body\">\n<p>Le CSV est lu avec un schéma explicite. Les dates absentes restent dans le catalogue et sont exclues de la courbe. Les durées nulles ou non positives sortent des moyennes. Le nuage retient uniquement les budgets et revenus strictement positifs.</p>\n\n</div>"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767970_215869191",
+      "id": "paragraph_1796907767970_215869191",
+      "dateCreated": "2026-12-10 13:02:47.970",
+      "dateStarted": "2026-12-10 13:18:55.828",
+      "dateFinished": "2026-12-10 13:18:55.831",
+      "status": "FINISHED"
+    },
+    {
+      "title": "PySpark · Charger et typer le CSV des films",
+      "text": "%spark.pyspark\nfrom pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.appName(\"TP noté 1 Movies\").getOrCreate()\n# Lire les 24 champs du CSV source en conservant les résumés multilignes.\ncsv_schema = \"\"\"\n    `index` STRING, budget STRING, genres STRING, homepage STRING, id STRING,\n    keywords STRING, original_language STRING, original_title STRING,\n    overview STRING, popularity STRING, production_companies STRING,\n    production_countries STRING, release_date STRING, revenue STRING,\n    runtime STRING, spoken_languages STRING, status STRING, tagline STRING,\n    title STRING, vote_average STRING, vote_count STRING, `cast` STRING,\n    crew STRING, director STRING\n\"\"\"\nraw_movies = (\n    spark.read.schema(csv_schema)\n    .option(\"header\", True)\n    .option(\"multiLine\", True)\n    .option(\"escape\", '\"')\n    .option(\"mode\", \"FAILFAST\")\n    .csv(\"hdfs://namenode:9000/user/maria_dev/datasets/movie_dataset.csv\")\n)\nmovies = raw_movies.select(\n    F.col(\"id\").cast(\"long\").alias(\"id\"),\n    \"title\",\n    F.when(F.trim(\"director\") != \"\", F.trim(\"director\")).alias(\"realisateur\"),\n    F.when(F.trim(\"original_language\") != \"\", F.trim(\"original_language\")).alias(\"langue\"),\n    F.to_date(\"release_date\", \"yyyy-MM-dd\").alias(\"date_sortie\"),\n    F.col(\"budget\").cast(\"long\").alias(\"budget\"),\n    F.col(\"revenue\").cast(\"long\").alias(\"revenu\"),\n    F.col(\"runtime\").cast(\"decimal(6,2)\").alias(\"duree_min\"),\n    F.col(\"vote_average\").cast(\"decimal(4,2)\").alias(\"note\"),\n    F.col(\"vote_count\").cast(\"int\").alias(\"nb_votes\"),\n    F.col(\"popularity\").cast(\"decimal(14,6)\").alias(\"popularite\"),\n).cache()\n\n\ndef afficher(tableau):\n    \"\"\"Afficher un tableau dans Zeppelin ou un aperçu avec spark-submit.\"\"\"\n    if \"z\" in globals():\n        z.show(tableau)\n    else:\n        tableau.show(truncate=False)\n\n\nprint(f\"Spark {spark.version} · {movies.count():,} films\".replace(\",\", \" \"))\nmovies.printSchema()",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:55.934",
+      "progress": 0,
+      "config": {
+        "title": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "Spark 3.5.5 · 4 803 films\nroot\n |-- id: long (nullable = true)\n |-- title: string (nullable = true)\n |-- realisateur: string (nullable = true)\n |-- langue: string (nullable = true)\n |-- date_sortie: date (nullable = true)\n |-- budget: long (nullable = true)\n |-- revenu: long (nullable = true)\n |-- duree_min: decimal(6,2) (nullable = true)\n |-- note: decimal(4,2) (nullable = true)\n |-- nb_votes: integer (nullable = true)\n |-- popularite: decimal(14,6) (nullable = true)\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=109"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=110"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767970_113546185",
+      "id": "paragraph_1796907767970_113546185",
+      "dateCreated": "2026-12-10 13:02:47.970",
+      "dateStarted": "2026-12-10 13:18:55.936",
+      "dateFinished": "2026-12-10 13:18:56.156",
+      "status": "FINISHED"
+    },
+    {
+      "title": "PySpark · Nombre de films par année",
+      "text": "%spark.pyspark\nfilms_par_annee = (\n    movies.where(F.col(\"date_sortie\").isNotNull())\n    .groupBy(F.year(\"date_sortie\").alias(\"annee\"))\n    .agg(F.count(\"*\").alias(\"nb_films\"))\n    .orderBy(\"annee\")\n)\nafficher(films_par_annee)",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:56.240",
+      "progress": 0,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "lineChart",
+              "height": 370.0,
+              "optionOpen": false,
+              "setting": {
+                "lineChart": {
+                  "xLabelStatus": "default",
+                  "forceY": true,
+                  "rotate": {
+                    "degree": "-45"
+                  }
+                }
+              },
+              "commonSetting": {},
+              "keys": [
+                {
+                  "name": "annee",
+                  "index": 0.0
+                }
+              ],
+              "groups": [],
+              "values": [
+                {
+                  "name": "nb_films",
+                  "index": 1.0,
+                  "aggr": "sum"
+                }
+              ]
+            }
+          }
+        },
+        "enabled": true,
+        "editorSetting": {}
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "annee\tnb_films\n1916\t1\n1925\t1\n1927\t1\n1929\t2\n1930\t1\n1932\t1\n1933\t2\n1934\t1\n1935\t1\n1936\t2\n1937\t2\n1938\t2\n1939\t3\n1940\t5\n1941\t1\n1942\t2\n1944\t2\n1945\t4\n1946\t3\n1947\t3\n1948\t3\n1949\t2\n1950\t1\n1951\t3\n1952\t4\n1953\t4\n1954\t4\n1955\t2\n1956\t3\n1957\t2\n1958\t1\n1959\t3\n1960\t3\n1961\t5\n1962\t7\n1963\t8\n1964\t10\n1965\t8\n1966\t6\n1967\t4\n1968\t10\n1969\t10\n1970\t12\n1971\t10\n1972\t9\n1973\t9\n1974\t8\n1975\t6\n1976\t9\n1977\t16\n1978\t14\n1979\t16\n1980\t22\n1981\t33\n1982\t24\n1983\t23\n1984\t28\n1985\t28\n1986\t26\n1987\t31\n1988\t31\n1989\t32\n1990\t29\n1991\t30\n1992\t34\n1993\t47\n1994\t55\n1995\t70\n1996\t97\n1997\t112\n1998\t133\n1999\t171\n2000\t166\n2001\t183\n2002\t203\n2003\t169\n2004\t204\n2005\t217\n2006\t237\n2007\t195\n2008\t227\n2009\t247\n2010\t225\n2011\t223\n2012\t208\n2013\t231\n2014\t238\n2015\t216\n2016\t104\n2017\t1\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=111"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=112"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767970_1152428542",
+      "id": "paragraph_1796907767970_1152428542",
+      "dateCreated": "2026-12-10 13:02:47.970",
+      "dateStarted": "2026-12-10 13:18:56.242",
+      "dateFinished": "2026-12-10 13:18:56.447",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Interprétation · Nombre de films par année",
+      "text": "%md\n**Lecture du graphique.** En abscisse, l’année de sortie. En ordonnée, le nombre de films datés.\n\nLa courbe couvre 4 802 films datés. Le pic est en 2009, avec 247 films. Les effectifs décrivent le contenu de ce catalogue.",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:56.552",
+      "progress": 0,
+      "config": {
+        "title": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<div class=\"markdown-body\">\n<p><strong>Lecture du graphique.</strong> En abscisse, l’année de sortie. En ordonnée, le nombre de films datés.</p>\n<p>La courbe couvre 4 802 films datés. Le pic est en 2009, avec 247 films. Les effectifs décrivent le contenu de ce catalogue.</p>\n\n</div>"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767970_665229387",
+      "id": "paragraph_1796907767970_665229387",
+      "dateCreated": "2026-12-10 13:02:47.970",
+      "dateStarted": "2026-12-10 13:18:56.554",
+      "dateFinished": "2026-12-10 13:18:56.559",
+      "status": "FINISHED"
+    },
+    {
+      "title": "PySpark · Top 10 réalisateurs par revenu",
+      "text": "%spark.pyspark\nrealisateurs_par_revenu = (\n    movies.where((F.col(\"realisateur\") != \"\") & (F.col(\"revenu\") > 0))\n    .groupBy(\"realisateur\")\n    .agg(F.sum(\"revenu\").alias(\"revenu_total\"), F.count(\"*\").alias(\"nb_films_avec_revenu\"))\n    .orderBy(F.desc(\"revenu_total\"), \"realisateur\")\n    .limit(10)\n)\nafficher(realisateurs_par_revenu)",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:56.658",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "realisateur": "string",
+                      "revenu_total": "string",
+                      "nb_films_avec_revenu": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "realisateur\trevenu_total\tnb_films_avec_revenu\nSteven Spielberg\t9147393164\t27\nPeter Jackson\t6498642820\t9\nJames Cameron\t5883569439\t7\nMichael Bay\t5832524638\t12\nChristopher Nolan\t4227483234\t8\nChris Columbus\t3725631503\t9\nRobert Zemeckis\t3590622002\t13\nGeorge Lucas\t3339113893\t5\nTim Burton\t3337418241\t14\nRidley Scott\t3189557997\t16\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=113"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=114"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767971_773925192",
+      "id": "paragraph_1796907767971_773925192",
+      "dateCreated": "2026-12-10 13:02:47.971",
+      "dateStarted": "2026-12-10 13:18:56.660",
+      "dateFinished": "2026-12-10 13:18:56.861",
+      "status": "FINISHED"
+    },
+    {
+      "title": "PySpark · Top 10 réalisateurs par note",
+      "text": "%spark.pyspark\n# Appliquer le même seuil de votes et de films que dans Hive.\nrealisateurs_par_note = (\n    movies.where((F.col(\"realisateur\") != \"\") & (F.col(\"nb_votes\") >= 500))\n    .groupBy(\"realisateur\")\n    .agg(F.round(F.avg(\"note\"), 2).alias(\"note_moyenne\"), F.count(\"*\").alias(\"nb_films_notes\"))\n    .where(F.col(\"nb_films_notes\") >= 3)\n    .orderBy(F.desc(\"note_moyenne\"), F.desc(\"nb_films_notes\"), \"realisateur\")\n    .limit(10)\n)\nafficher(realisateurs_par_note)",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:56.966",
+      "progress": 0,
+      "config": {
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "multiBarChart",
+              "height": 420.0,
+              "optionOpen": false,
+              "setting": {
+                "multiBarChart": {
+                  "xLabelStatus": "rotate",
+                  "rotate": {
+                    "degree": -35.0
+                  }
+                }
+              },
+              "commonSetting": {},
+              "keys": [
+                {
+                  "name": "realisateur",
+                  "index": 0.0
+                }
+              ],
+              "groups": [],
+              "values": [
+                {
+                  "name": "note_moyenne",
+                  "index": 1.0,
+                  "aggr": "sum"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "realisateur\tnote_moyenne\tnb_films_notes\nHayao Miyazaki\t8.05\t4\nSergio Leone\t8.00\t4\nChristopher Nolan\t7.80\t8\nFrank Darabont\t7.80\t3\nQuentin Tarantino\t7.78\t8\nFrancis Ford Coppola\t7.78\t5\nStanley Kubrick\t7.76\t5\nPete Docter\t7.73\t3\nPeter Weir\t7.60\t3\nMartin Scorsese\t7.58\t11\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=115"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=116"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767971_28215386",
+      "id": "paragraph_1796907767971_28215386",
+      "dateCreated": "2026-12-10 13:02:47.971",
+      "dateStarted": "2026-12-10 13:18:56.968",
+      "dateFinished": "2026-12-10 13:18:57.193",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Interprétation · Top 10 réalisateurs par note",
+      "text": "%md\n**Lecture du graphique.** En abscisse, le réalisateur. En ordonnée, la note moyenne sur 10.\n\nHayao Miyazaki arrive premier avec 8,05/10 sur quatre films admissibles. Le seuil de 500 votes limite le poids des notes peu renseignées. Trois films minimum évitent un classement fondé sur une seule œuvre.",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:57.277",
+      "progress": 0,
+      "config": {
+        "title": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<div class=\"markdown-body\">\n<p><strong>Lecture du graphique.</strong> En abscisse, le réalisateur. En ordonnée, la note moyenne sur 10.</p>\n<p>Hayao Miyazaki arrive premier avec 8,05/10 sur quatre films admissibles. Le seuil de 500 votes limite le poids des notes peu renseignées. Trois films minimum évitent un classement fondé sur une seule œuvre.</p>\n\n</div>"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767971_1595559330",
+      "id": "paragraph_1796907767971_1595559330",
+      "dateCreated": "2026-12-10 13:02:47.971",
+      "dateStarted": "2026-12-10 13:18:57.280",
+      "dateFinished": "2026-12-10 13:18:57.284",
+      "status": "FINISHED"
+    },
+    {
+      "title": "PySpark · Durée moyenne par langue originale",
+      "text": "%spark.pyspark\nduree_par_langue = (\n    movies.where((F.col(\"langue\") != \"\") & (F.col(\"duree_min\") > 0))\n    .groupBy(\"langue\")\n    .agg(\n        F.round(F.avg(\"duree_min\"), 2).alias(\"duree_moyenne_min\"),\n        F.count(\"*\").alias(\"nb_films_avec_duree\"),\n    )\n    .orderBy(F.desc(\"nb_films_avec_duree\"), \"langue\")\n)\nafficher(duree_par_langue)",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:57.385",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "langue": "string",
+                      "duree_moyenne_min": "string",
+                      "nb_films_avec_duree": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "langue\tduree_moyenne_min\tnb_films_avec_duree\nen\t107.26\t4471\nfr\t105.11\t70\nes\t109.09\t32\nzh\t116.07\t27\nde\t111.92\t26\nhi\t146.33\t18\nja\t122.50\t16\nit\t114.46\t13\ncn\t104.75\t12\nko\t123.73\t11\nru\t116.73\t11\npt\t109.89\t9\nda\t121.43\t7\nsv\t119.00\t5\nfa\t102.25\t4\nnl\t118.25\t4\nhe\t108.00\t3\nth\t130.33\t3\nar\t92.00\t2\ncs\t104.50\t2\nid\t108.00\t2\nro\t108.50\t2\nta\t162.50\t2\naf\t94.00\t1\nel\t94.00\t1\nhu\t140.00\t1\nis\t85.00\t1\nky\t135.00\t1\nnb\t103.00\t1\nno\t91.00\t1\npl\t80.00\t1\nps\t83.00\t1\nsl\t83.00\t1\nte\t159.00\t1\ntr\t122.00\t1\nvi\t135.00\t1\nxx\t100.00\t1\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=117"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=118"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767971_564670664",
+      "id": "paragraph_1796907767971_564670664",
+      "dateCreated": "2026-12-10 13:02:47.971",
+      "dateStarted": "2026-12-10 13:18:57.387",
+      "dateFinished": "2026-12-10 13:18:57.567",
+      "status": "FINISHED"
+    },
+    {
+      "title": "PySpark · Top 10 films par popularité",
+      "text": "%spark.pyspark\nfilms_par_popularite = (\n    movies.where(F.col(\"popularite\").isNotNull())\n    .select(\"id\", F.col(\"title\").alias(\"film\"), \"popularite\")\n    .orderBy(F.desc(\"popularite\"), \"film\", \"id\")\n    .limit(10)\n)\nafficher(films_par_popularite)",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:57.592",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "id": "string",
+                      "film": "string",
+                      "popularite": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "id\tfilm\tpopularite\n211672\tMinions\t875.581305\n157336\tInterstellar\t724.247784\n293660\tDeadpool\t514.569956\n118340\tGuardians of the Galaxy\t481.098624\n76341\tMad Max: Fury Road\t434.278564\n135397\tJurassic World\t418.708552\n22\tPirates of the Caribbean: The Curse of the Black Pearl\t271.972889\n119450\tDawn of the Planet of the Apes\t243.791743\n131631\tThe Hunger Games: Mockingjay - Part 1\t206.227151\n177572\tBig Hero 6\t203.734590\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=119"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767971_1776488329",
+      "id": "paragraph_1796907767971_1776488329",
+      "dateCreated": "2026-12-10 13:02:47.971",
+      "dateStarted": "2026-12-10 13:18:57.593",
+      "dateFinished": "2026-12-10 13:18:57.703",
+      "status": "FINISHED"
+    },
+    {
+      "title": "PySpark · Répartition par langue originale",
+      "text": "%spark.pyspark\nfilms_par_langue = (\n    movies.where(F.col(\"langue\") != \"\")\n    .groupBy(\"langue\")\n    .agg(F.count(\"*\").alias(\"nb_films\"))\n    .orderBy(F.desc(\"nb_films\"), \"langue\")\n)\nafficher(films_par_langue)",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:57.798",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "langue": "string",
+                      "nb_films": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "langue\tnb_films\nen\t4505\nfr\t70\nes\t32\nde\t27\nzh\t27\nhi\t19\nja\t16\nit\t14\ncn\t12\nko\t11\nru\t11\npt\t9\nda\t7\nsv\t5\nfa\t4\nnl\t4\nhe\t3\nth\t3\nar\t2\ncs\t2\nid\t2\nro\t2\nta\t2\naf\t1\nel\t1\nhu\t1\nis\t1\nky\t1\nnb\t1\nno\t1\npl\t1\nps\t1\nsl\t1\nte\t1\ntr\t1\nvi\t1\nxx\t1\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=120"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=121"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767971_1407809564",
+      "id": "paragraph_1796907767971_1407809564",
+      "dateCreated": "2026-12-10 13:02:47.971",
+      "dateStarted": "2026-12-10 13:18:57.800",
+      "dateFinished": "2026-12-10 13:18:57.987",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Graphique · Principales langues originales et autres langues",
+      "text": "%spark.pyspark\nrang_langue = Window.orderBy(F.desc(\"nb_films\"), \"langue\")\nlangues_pour_graphique = (\n    films_par_langue.withColumn(\"rang\", F.row_number().over(rang_langue))\n    .groupBy(F.when(F.col(\"rang\") <= 5, F.col(\"langue\")).otherwise(\"Autres\").alias(\"langue\"))\n    .agg(F.sum(\"nb_films\").alias(\"nb_films\"))\n    .orderBy((F.col(\"langue\") == \"Autres\").asc(), F.desc(\"nb_films\"), \"langue\")\n)\nafficher(langues_pour_graphique)",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:58.005",
+      "progress": 0,
+      "config": {
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "pieChart",
+              "height": 350.0,
+              "optionOpen": false,
+              "setting": {},
+              "commonSetting": {},
+              "keys": [
+                {
+                  "name": "langue",
+                  "index": 0.0
+                }
+              ],
+              "groups": [],
+              "values": [
+                {
+                  "name": "nb_films",
+                  "index": 1.0,
+                  "aggr": "sum"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "langue\tnb_films\nen\t4505\nfr\t70\nes\t32\nde\t27\nzh\t27\nAutres\t142\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=122"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=123"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=124"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=125"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=126"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767971_1837200780",
+      "id": "paragraph_1796907767971_1837200780",
+      "dateCreated": "2026-12-10 13:02:47.971",
+      "dateStarted": "2026-12-10 13:18:58.007",
+      "dateFinished": "2026-12-10 13:18:58.368",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Interprétation · Principales langues originales et autres langues",
+      "text": "%md\n**Lecture du graphique.** La légende indique la langue originale. La taille du secteur représente la part des films.\n\nL’anglais regroupe 4 505 films sur 4 803, soit 93,8 %. Le secteur Autres rassemble les 32 langues après les cinq premières.",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:58.415",
+      "progress": 0,
+      "config": {
+        "title": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<div class=\"markdown-body\">\n<p><strong>Lecture du graphique.</strong> La légende indique la langue originale. La taille du secteur représente la part des films.</p>\n<p>L’anglais regroupe 4 505 films sur 4 803, soit 93,8 %. Le secteur Autres rassemble les 32 langues après les cinq premières.</p>\n\n</div>"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767971_187972599",
+      "id": "paragraph_1796907767971_187972599",
+      "dateCreated": "2026-12-10 13:02:47.971",
+      "dateStarted": "2026-12-10 13:18:58.417",
+      "dateFinished": "2026-12-10 13:18:58.420",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Graphique · Budget et revenu par film (en milliers)",
+      "text": "%spark.pyspark\nbudget_et_revenu = (\n    movies.where((F.col(\"budget\") > 0) & (F.col(\"revenu\") > 0))\n    .orderBy(\"id\")\n    .select(\n        (F.col(\"budget\") / 1_000).alias(\"budget_milliers\"),\n        (F.col(\"revenu\") / 1_000).alias(\"revenu_milliers\"),\n    )\n)\ncorrelation = budget_et_revenu.corr(\"budget_milliers\", \"revenu_milliers\")\nprint(f\"{budget_et_revenu.count()} films · corrélation de Pearson r = {correlation:.3f}\")\nprint(\"Budget en abscisse et revenu en ordonnée, en milliers d’unités du CSV.\")\nafficher(budget_et_revenu)",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:58.521",
+      "progress": 0,
+      "config": {
+        "title": true,
+        "results": {
+          "1": {
+            "graph": {
+              "mode": "scatterChart",
+              "height": 430.0,
+              "optionOpen": false,
+              "setting": {
+                "scatterChart": {
+                  "xAxis": {
+                    "name": "budget_milliers",
+                    "index": 0.0
+                  },
+                  "yAxis": {
+                    "name": "revenu_milliers",
+                    "index": 1.0
+                  }
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "3229 films · corrélation de Pearson r = 0.705\nBudget en abscisse et revenu en ordonnée, en milliers d’unités du CSV.\n"
+          },
+          {
+            "type": "TABLE",
+            "data": "budget_milliers\trevenu_milliers\n4000.0\t4300.0\n11000.0\t775398.007\n94000.0\t940335.536\n55000.0\t677945.399\n15000.0\t356296.601\n12800.0\t40031.879\n90000.0\t263920.18\n92620.0\t650.422\n140000.0\t655011.224\n30000.0\t180949.0\n72000.0\t96889.998\n31500.0\t89460.381\n14000.0\t159157.447\n75000.0\t527068.851\n20000.0\t72258.126\n2000.0\t20908.467\n200000.0\t1065659.812\n32000.0\t60740.827\n10500.0\t68700.0\n41000.0\t215000.0\n50000.0\t50068.31\n28000.0\t186438.883\n30000.0\t216763.646\n5000.0\t110000.0\n20000.0\t23875.127\n132000.0\t591739.379\n70000.0\t101371.017\n2500.0\t5535.405\n9000.0\t39723.096\n28000.0\t33139.618\n31000.0\t177394.432\n2700.0\t15992.615\n130.0\t54667.954\n18000.0\t389925.971\n28000.0\t333000.0\n48000.0\t474171.806\n15000.0\t316360.478\n140000.0\t553799.566\n20000.0\t299965.036\n103000.0\t457640.427\n1350.0\t3897.569\n1300.0\t28262.574\n1530.0\t7267.585\n19000.0\t381109.762\n18000.0\t98235.548\n10000.0\t83557.872\n25000.0\t65884.703\n14000.0\t463000.0\n15000.0\t46189.568\n15000.0\t85306.374\n25000.0\t76270.454\n150000.0\t474968.763\n93000.0\t871368.364\n79000.0\t926287.4\n94000.0\t1118888.979\n26500.0\t159375.308\n15000.0\t274925.095\n26000.0\t71868.327\n14600.0\t70906.973\n6000.0\t1270.522\n14000.0\t178043.761\n17000.0\t213525.736\n8000.0\t553.171\n35000.0\t139000.0\n4000.0\t119723.856\n12000.0\t96800.0\n185000.0\t1004558.444\n18000.0\t87000.0\n85000.0\t450717.15\n20000.0\t53000.0\n110000.0\t362744.28\n40000.0\t332000.0\n48000.0\t50315.14\n24000.0\t133000.0\n35000.0\t57120.318\n5000.0\t82719.885\n30000.0\t70200.0\n5000.0\t28200.0\n27000.0\t96900.0\n1200.0\t103911.669\n24000.0\t41895.491\n80000.0\t162944.923\n102000.0\t358372.926\n32000.0\t5914.908\n12000.0\t39673.162\n27000.0\t56308.881\n40000.0\t158733.82\n65000.0\t39407.616\n38000.0\t120000.0\n10000.0\t173921.954\n40000.0\t244527.583\n72000.0\t210000.0\n46000.0\t150000.0\n70000.0\t118000.0\n60000.0\t67312.826\n500.0\t3000.0\n17500.0\t38000.0\n16400.0\t235860.116\n10000.0\t163876.815\n4000.0\t152925.093\n185000.0\t786636.033\n6400.0\t78371.2\n12899.867\t85582.407\n1288.0\t6000.0\n2000.0\t11540.607\n10000.0\t33697.647\n50000.0\t94000.0\n8000.0\t52287.414\n6000.0\t245066.411\n2883.848\t25000.0\n13000.0\t47542.841\n54000.0\t136766.062\n30000.0\t47126.295\n27000.0\t129000.0\n2900.0\t5000.0\n22000.0\t505000.0\n3000.0\t4000.0\n7000.0\t161777.836\n207000.0\t550000.0\n50000.0\t42093.706\n3000.0\t17570.324\n35000.0\t411348.924\n150000.0\t374218.673\n19000.0\t272742.922\n22000.0\t95708.457\n25000.0\t28341.469\n18000.0\t51973.029\n100000.0\t520000.0\n3000.0\t25000.0\n300000.0\t961000.0\n730.0\t8000.0\n878.0\t10462.5\n2600.0\t3166.0\n3000.0\t11718.595\n200000.0\t435000.0\n90000.0\t142940.1\n85000.0\t311312.624\n7800.0\t22441.323\n50000.0\t119208.989\n80000.0\t484572.835\n100000.0\t82102.379\n12500.0\t12281.551\n46000.0\t113714.83\n4361.898\t3031.801\n25000.0\t156822.02\n33000.0\t62022.014\n12000.0\t15250.0\n63000.0\t920100.0\n73000.0\t229074.524\n93000.0\t368780.809\n37000.0\t48451.803\n5000.0\t5321.508\n4800.0\t79384.88\n65000.0\t162091.208\n2000.0\t271.841\n11000.0\t104931.801\n35000.0\t326551.094\n80000.0\t280000.0\n1800.0\t25504.513\n25000.0\t412800.0\n14000.0\t85000.0\n45000.0\t184376.254\n350.0\t1000.0\n200.0\t14500.0\n25000.0\t152500.343\n30000.0\t152159.461\n70000.0\t171183.863\n7000.0\t49084.83\n8000.0\t529.766\n2500.0\t26781.723\n7500.0\t145793.296\n1488.423\t184925.486\n27000.0\t231976.425\n180000.0\t748806.957\n100000.0\t336529.144\n125000.0\t238207.122\n50000.0\t34808.403\n35000.0\t120072.577\n22000.0\t321365.567\n59000.0\t383257.136\n1200.0\t6000.0\n250.0\t501.818\n6000.0\t102272.727\n125000.0\t544272.402\n40000.0\t41797.066\n3600.0\t49800.0\n60000.0\t313542.341\n14500.0\t147298.761\n3500.159\t76578.641\n52000.0\t256271.286\n20000.0\t60427.839\n60.0\t3221.152\n46000.0\t107196.498\n10000.0\t225933.435\n13000.0\t22863.596\n18000.0\t261572.744\n60000.0\t284600.0\n1200.0\t14661.007\n160000.0\t181674.817\n8000.0\t60378.584\n1500.0\t418.961\n40000.0\t244931.766\n42000.0\t363889.678\n3000.0\t108981.275\n4000.0\t31584.901\n18000.0\t5887.457\n52000.0\t116112.375\n27000.0\t115229.89\n20000.0\t18432.0\n30000.0\t192452.832\n200000.0\t371353.001\n4000.0\t92921.203\n806.948\t32000.0\n23000.0\t369884.651\n1000.0\t13350.369\n60000.0\t186883.563\n2962.051\t3011.195\n63000.0\t100853.753\n139000.0\t821708.551\n200000.0\t783766.341\n258000.0\t890871.626\n28000.0\t140767.956\n105000.0\t121214.377\n52000.0\t355237.933\n3500.0\t12600.0\n6244.087\t638.641\n20000.0\t21284.514\n7000.0\t470654.0\n20000.0\t187884.007\n23000.0\t51881.013\n22000.0\t424208.848\n2000.0\t70000.0\n76000.0\t236350.661\n115000.0\t562816.256\n15000.0\t64256.513\n70000.0\t122919.055\n50000.0\t97607.453\n25000.0\t41597.83\n125000.0\t767820.459\n1600.0\t4420.0\n60000.0\t219417.255\n2000.0\t13129.846\n200000.0\t1845034.188\n3300.0\t30641.77\n10500.0\t792910.554\n75000.0\t816969.268\n63000.0\t463517.383\n150000.0\t738599.701\n150000.0\t424988.211\n31000.0\t128499.205\n90000.0\t589390.539\n140000.0\t441818.803\n10700.0\t122200.0\n70000.0\t130358.911\n18339.75\t92180.91\n30000.0\t611899.42\n140000.0\t456758.981\n20000.0\t67200.0\n25000.0\t411006.74\n6000.0\t181813.77\n38000.0\t58401.898\n4000.0\t16491.08\n60000.0\t223664.608\n6000.0\t23341.568\n2777.0\t33754.967\n25000.0\t281929.795\n16000.0\t92823.546\n52000.0\t352114.312\n4500.0\t7390.108\n6000.0\t102308.889\n100000.0\t235926.552\n950.0\t59600.0\n6500.0\t57504.069\n175000.0\t497409.852\n910.0\t9600.0\n2000.0\t78898.765\n2500.0\t124881.062\n5500.0\t141195.658\n10000.0\t139352.633\n92000.0\t494471.524\n2900.0\t5596.708\n9500.0\t111584.787\n6500.0\t81974.493\n3000.0\t14980.005\n125000.0\t976475.55\n100000.0\t876688.482\n130000.0\t789804.554\n150000.0\t895921.036\n150000.0\t938212.738\n140000.0\t449220.945\n18500.0\t183316.455\n8000.0\t213928.762\n7200.0\t116019.547\n7000.0\t97572.0\n90000.0\t171120.329\n11000.0\t39363.635\n24000.0\t182016.617\n14000.0\t185438.673\n12.0\t6000.0\n80000.0\t516642.939\n19000.0\t44017.374\n34000.0\t210308.099\n28000.0\t195312.802\n27500.0\t187500.0\n1800.0\t8000.0\n4000.0\t38251.425\n560.0\t12299.668\n30000.0\t152427.96\n40000.0\t191185.897\n32000.0\t156167.015\n58000.0\t352194.034\n43000.0\t80049.764\n6000.0\t254700.832\n7000.0\t116700.0\n110000.0\t333011.068\n15000.0\t356830.601\n40000.0\t672806.292\n23000.0\t43984.23\n4000.0\t30039.392\n54000.0\t132511.035\n80000.0\t245676.146\n19000.0\t25836.616\n2280.0\t83320.0\n400.0\t5028.948\n350.0\t29400.0\n3600.0\t5923.044\n250000.0\t933959.197\n35000.0\t74558.115\n25000.0\t46836.394\n4000.0\t400176.459\n18000.0\t476684.675\n18000.0\t358991.681\n8000.0\t100523.181\n36000.0\t12532.777\n22000.0\t77737.889\n60000.0\t47383.689\n110000.0\t478207.52\n25000.0\t441286.195\n1000.0\t21378.361\n6000.0\t138530.565\n2800.0\t60922.98\n55000.0\t198685.114\n10500.0\t75902.208\n13000.0\t123922.37\n2000.0\t9250.0\n3200.0\t33395.426\n33000.0\t327311.859\n60000.0\t484409.218\n150000.0\t919838.758\n160000.0\t798958.165\n28000.0\t504050.219\n3500.0\t83453.539\n16500.0\t67683.989\n33000.0\t310940.086\n63000.0\t296655.431\n44000.0\t165615.285\n40000.0\t205405.498\n3000.0\t10000.0\n52500.0\t179213.434\n3000.0\t33300.0\n50000.0\t111340.801\n5952.0\t2120.439\n777.0\t140000.0\n20000.0\t303788.635\n40000.0\t30925.69\n12000.0\t19271.312\n66000.0\t189198.313\n18000.0\t14110.013\n27000.0\t16519.46\n68000.0\t96976.27\n23000.0\t351583.407\n92000.0\t172989.651\n70000.0\t481840.909\n14000.0\t34670.72\n12000.0\t79567.667\n65000.0\t261317.921\n30000.0\t373554.033\n90000.0\t497366.869\n14000.0\t154864.401\n27000.0\t38122.105\n25000.0\t116766.556\n3000.0\t9879.971\n100000.0\t362211.74\n2540.8\t7200.0\n15000.0\t146292.009\n3900.0\t28350.0\n70000.0\t300854.823\n40000.0\t243240.178\n2100.0\t23650.0\n46000.0\t341631.208\n83000.0\t59468.275\n11000.0\t111858.363\n48000.0\t124305.181\n120000.0\t461983.149\n88000.0\t108539.911\n28000.0\t102356.381\n6500.0\t37295.445\n45000.0\t90683.916\n11000.0\t153083.102\n50000.0\t41482.207\n1800.0\t9440.272\n35000.0\t321731.527\n140000.0\t285444.603\n15000.0\t69995.385\n300.0\t70000.0\n80000.0\t660940.78\n15000.0\t201957.688\n75000.0\t532680.671\n80000.0\t457696.359\n125000.0\t546388.105\n150000.0\t397850.012\n22700.0\t38119.483\n70000.0\t131457.682\n10.0\t7000.0\n2000.0\t7600.0\n15000.0\t20117.339\n5000.0\t3049.135\n1800.0\t41158.757\n8000.0\t41400.0\n16000.0\t18564.088\n15000.0\t19629.76\n6000.0\t50244.7\n6500.0\t22889.018\n40000.0\t109676.311\n70000.0\t154937.68\n25000.0\t135330.182\n15000.0\t123384.128\n40000.0\t128798.265\n11500.0\t23237.911\n24000.0\t155721.132\n50000.0\t82169.884\n110000.0\t228738.393\n19000.0\t68673.228\n11000.0\t88489.643\n15000.0\t49469.904\n30000.0\t53653.224\n60000.0\t137587.063\n20000.0\t65569.869\n25000.0\t229736.344\n65000.0\t422610.419\n50000.0\t32017.803\n34000.0\t95608.995\n7000.0\t34266.564\n12000.0\t56298.474\n4000.0\t44909.486\n1000.0\t117235.147\n15000.0\t125212.904\n44000.0\t300400.432\n63000.0\t189015.611\n100000.0\t170877.916\n2000.0\t5179.037\n35000.0\t15304.89\n48000.0\t77745.568\n5000.0\t33616.692\n55000.0\t307077.295\n98000.0\t10017.322\n5000.0\t742.898\n19000.0\t83258.226\n90000.0\t289847.354\n50000.0\t132180.323\n29000.0\t98185.582\n15000.0\t13060.843\n4000.0\t35564.473\n0.218\t1162.014\n26000.0\t14821.658\n6000.0\t10409.377\n270000.0\t391081.192\n66000.0\t99318.987\n40000.0\t86915.017\n45000.0\t212000.0\n130000.0\t211643.158\n25000.0\t78000.0\n21000.0\t42000.0\n6000.0\t48027.97\n92000.0\t143049.56\n45000.0\t94935.764\n65000.0\t217764.291\n10000.0\t12827.813\n8500.0\t32222.567\n26000.0\t61489.265\n5300.0\t3897.799\n15000.0\t64238.44\n110000.0\t383531.464\n90000.0\t366101.666\n70000.0\t240031.094\n45000.0\t306776.732\n33000.0\t102984.862\n45000.0\t129394.835\n18000.0\t23000.0\n40000.0\t120175.29\n85000.0\t194168.7\n35000.0\t131282.949\n3180.0\t9644.124\n40000.0\t92913.171\n11000.0\t30000.0\n28000.0\t90449.929\n110000.0\t574480.841\n55000.0\t330444.045\n35000.0\t182300.0\n0.028\t0.014\n8500.0\t19125.401\n24000.0\t99965.753\n40600.0\t90400.0\n45000.0\t181000.0\n126000.0\t162949.164\n48000.0\t90383.208\n30000.0\t350448.145\n160000.0\t164508.066\n6500.0\t98410.061\n22000.0\t110627.965\n40000.0\t152266.007\n21000.0\t41170.784\n10000.0\t40485.039\n75000.0\t142400.065\n8000.0\t127392.239\n30000.0\t199200.0\n40000.0\t124731.534\n40000.0\t62771.059\n3000.0\t18999.718\n2500.0\t12348.905\n1700.0\t9700.0\n4800.0\t80578.934\n10200.0\t35619.521\n75000.0\t224012.234\n1700.0\t8844.595\n55000.0\t9450.897\n57000.0\t62112.895\n150000.0\t163712.074\n6000.0\t43656.822\n140000.0\t585174.222\n55000.0\t127906.624\n98000.0\t433013.274\n145000.0\t401128.639\n28000.0\t16900.0\n140000.0\t370569.774\n6000.0\t119114.517\n160.0\t6706.368\n1000.0\t46243.0\n8200.0\t80035.402\n55000.0\t33828.318\n57000.0\t152944.66\n13000.0\t97837.138\n54000.0\t130431.368\n75000.0\t196482.882\n42000.0\t24127.895\n25000.0\t24362.772\n10000.0\t30652.89\n40000.0\t31670.62\n66000.0\t212404.396\n82000.0\t47434.43\n63000.0\t162945.894\n150000.0\t709709.78\n380000.0\t1045713.802\n18500.0\t10680.275\n4200.0\t38376.497\n34000.0\t48169.908\n8000.0\t90815.558\n40000.0\t60474.34\n18000.0\t538400.0\n32350.0\t572700.0\n115000.0\t924317.558\n120000.0\t649398.328\n113000.0\t850000.0\n48000.0\t207515.725\n68000.0\t203388.341\n85000.0\t162242.962\n40000.0\t144056.873\n25000.0\t22200.0\n160000.0\t61698.899\n12806.0\t38535.221\n40000.0\t65754.228\n55000.0\t300218.018\n137000.0\t245360.48\n215000.0\t752215.857\n13000.0\t75511.123\n25000.0\t289317.794\n15000.0\t2856.712\n30000.0\t18618.284\n12000.0\t42931.041\n65000.0\t84785.914\n14200.0\t674.918\n13000.0\t96060.858\n5000.0\t26010.864\n38000.0\t51801.187\n1500.0\t173.066\n155000.0\t167298.192\n35000.0\t10496.317\n10000.0\t183474.602\n20000.0\t39143.839\n130000.0\t289047.763\n25000.0\t82466.67\n16000.0\t18928.871\n10000.0\t21786.738\n115000.0\t274703.34\n95000.0\t156505.388\n74500.0\t62172.05\n21000.0\t54926.886\n852.51\t1185.783\n14000.0\t19777.647\n35000.0\t94728.529\n50000.0\t171269.535\n100000.0\t108103.45\n110000.0\t215294.342\n52000.0\t77944.725\n45000.0\t104876.233\n60000.0\t105178.561\n40000.0\t114830.111\n120000.0\t347234.916\n22000.0\t68296.293\n500.0\t8679.814\n42000.0\t35402.32\n100000.0\t347451.894\n150000.0\t623722.818\n90000.0\t60874.615\n41300.0\t106371.651\n7000.0\t14702.438\n150000.0\t373062.864\n25000.0\t91036.76\n11500.0\t3275.585\n72000.0\t27642.707\n11000.0\t235483.004\n90000.0\t161626.121\n137000.0\t85131.83\n50000.0\t55495.563\n35000.0\t126216.94\n60000.0\t157920.733\n40000.0\t26155.781\n51000.0\t149270.999\n120000.0\t325756.637\n80000.0\t123729.176\n25000.0\t64437.847\n15000.0\t44862.187\n58000.0\t25928.721\n42000.0\t32168.97\n80000.0\t136159.423\n70000.0\t11263.966\n36000.0\t50159.144\n30000.0\t23619.609\n40000.0\t8493.89\n9000.0\t0.046\n55000.0\t65664.721\n50000.0\t119137.784\n51500.0\t55112.356\n75000.0\t200276.0\n250.0\t12021.272\n13000.0\t4857.367\n180000.0\t372234.864\n70000.0\t135560.026\n60000.0\t149705.852\n100000.0\t93700.0\n18000.0\t151668.774\n27000.0\t115505.027\n79000.0\t173013.509\n27.0\t3151.13\n6000.0\t2122.561\n22000.0\t33788.161\n5000.0\t26888.376\n80000.0\t250200.0\n60000.0\t57490.374\n70000.0\t195735.876\n55000.0\t121969.216\n20000.0\t22222.308\n9000.0\t24538.513\n4000.0\t6000.0\n97250.4\t132900.0\n20000.0\t15473.333\n23000.0\t7434.726\n225000.0\t419651.413\n100000.0\t249288.105\n16000.0\t30857.814\n60000.0\t214034.224\n75000.0\t288500.217\n70000.0\t442824.138\n80000.0\t55041.367\n116000.0\t102000.0\n21000.0\t28008.462\n14000.0\t161001.698\n10284.523\t11588.205\n8000.0\t69821.334\n24000.0\t36609.995\n45000.0\t170362.582\n32000.0\t55157.539\n20000.0\t10686.841\n60000.0\t93354.918\n50000.0\t109423.648\n950.0\t7022.209\n100000.0\t155464.351\n7000.0\t16829.545\n27000.0\t27200.316\n60.0\t248000.0\n25000.0\t8613.462\n72000.0\t408247.917\n40000.0\t14358.033\n175000.0\t173000.0\n60000.0\t56359.98\n30000.0\t105834.556\n70000.0\t90000.098\n19000.0\t32801.173\n30000.0\t287553.595\n23000.0\t53187.659\n105000.0\t115772.733\n30000.0\t90259.536\n50000.0\t314178.011\n75000.0\t19598.588\n30000.0\t191502.426\n26000.0\t116400.0\n35000.0\t69307.224\n50000.0\t90450.008\n16500.0\t37311.672\n17000.0\t2000.0\n25000.0\t94679.598\n10000.0\t6451.628\n2800.0\t86273.333\n4200.0\t32000.0\n15000.0\t107217.396\n71000.0\t294456.605\n385.907\t8394.751\n245.0\t22000.0\n439.0\t2281.0\n325.0\t4500.0\n609.0\t3202.0\n0.001\t8500.0\n1500.0\t9600.0\n3000.0\t9012.0\n70000.0\t38629.478\n3600.0\t44785.053\n100000.0\t193772.504\n70000.0\t65977.295\n858.0\t267447.15\n75000.0\t67631.903\n11000.0\t20000.0\n7000.0\t54600.0\n5800.0\t6800.0\n30000.0\t16930.884\n8700.0\t7659.918\n60000.0\t104324.083\n62000.0\t127666.415\n55000.0\t113020.255\n30000.0\t77566.815\n80000.0\t309492.681\n17000.0\t125586.134\n65000.0\t40002.112\n35000.0\t27107.96\n28000.0\t92601.05\n13000.0\t16757.163\n90000.0\t65900.249\n16000.0\t2849.142\n20000.0\t4001.121\n40000.0\t117195.061\n70000.0\t374111.707\n32000.0\t50907.422\n15000.0\t73326.666\n1500.0\t416.925\n30000.0\t45892.212\n21000.0\t43928.932\n53000.0\t83282.296\n80000.0\t181001.478\n35000.0\t75225.693\n1500.0\t7000.0\n14000.0\t173046.663\n24000.0\t172363.301\n40000.0\t161834.276\n65000.0\t69700.0\n45000.0\t141220.678\n7000.0\t29385.32\n48000.0\t220673.217\n45000.0\t178262.62\n20000.0\t78378.744\n92000.0\t264105.545\n30000.0\t129266.061\n28000.0\t121147.947\n70000.0\t86658.558\n43000.0\t154749.918\n50000.0\t170128.46\n50000.0\t48169.156\n88000.0\t105316.267\n87000.0\t148336.445\n30000.0\t160638.883\n90000.0\t140807.547\n30000.0\t14711.793\n30000.0\t75505.973\n35000.0\t63215.872\n55000.0\t74237.563\n30000.0\t82150.642\n85000.0\t340487.652\n48000.0\t196397.415\n53000.0\t95226.116\n5000.0\t8203.235\n25000.0\t92991.835\n16500.0\t135000.0\n20000.0\t22942.221\n50000.0\t49718.611\n68000.0\t193000.0\n12000.0\t80573.774\n17000.0\t374.743\n70000.0\t309457.509\n60000.0\t159330.28\n6500.0\t11850.214\n80000.0\t15071.514\n15000.0\t9237.47\n30000.0\t33013.805\n150000.0\t333932.083\n1800.0\t6800.0\n24000.0\t234710.455\n58000.0\t41299.492\n37000.0\t163720.069\n16000.0\t53478.166\n80000.0\t39459.427\n50000.0\t60161.391\n30000.0\t219076.518\n30000.0\t37036.004\n40000.0\t141591.324\n100000.0\t266465.037\n15000.0\t43101.594\n5000.0\t2466.444\n15000.0\t96408.652\n25000.0\t66122.026\n27500.0\t24748.67\n70000.0\t57958.696\n13000.0\t11130.889\n140000.0\t258022.233\n90000.0\t347325.802\n55000.0\t70016.22\n15000.0\t15785.148\n165000.0\t305875.73\n19800.0\t87754.044\n47000.0\t38085.778\n44000.0\t21400.0\n44000.0\t368875.76\n22000.0\t10696.21\n65000.0\t128884.132\n150000.0\t287594.577\n4500.0\t58853.106\n2090.0\t40000.0\n160.0\t20710.513\n1000.0\t37600.0\n3000.0\t13000.0\n60000.0\t77920.346\n150.0\t15200.0\n53000.0\t29700.0\n2000.0\t7900.0\n18000.0\t57096.19\n22000.0\t50750.0\n15000.0\t56255.142\n4000.0\t11744.471\n35000.0\t29400.0\n42000.0\t171963.386\n30000.0\t156835.339\n50000.0\t88323.487\n70000.0\t164000.0\n57000.0\t147845.033\n40000.0\t215862.692\n25000.0\t100000.0\n68000.0\t75715.436\n60000.0\t43061.982\n45000.0\t113916.474\n75000.0\t108000.0\n75000.0\t46683.377\n30000.0\t93772.522\n30000.0\t114908.83\n60000.0\t361366.633\n150000.0\t585349.01\n31000.0\t53208.18\n50000.0\t110803.676\n55000.0\t127600.435\n75000.0\t119000.41\n25000.0\t4152.23\n30000.0\t160259.319\n35000.0\t18317.151\n12000.0\t11293.663\n45000.0\t4607.608\n15000.0\t5926.41\n65000.0\t64321.501\n50000.0\t88715.192\n60000.0\t256697.52\n50000.0\t189859.56\n26000.0\t109449.237\n15000.0\t47175.038\n20000.0\t12482.775\n80000.0\t266728.738\n130000.0\t49554.002\n23000.0\t29541.79\n25000.0\t171600.0\n25000.0\t11000.0\n25000.0\t170764.026\n30000.0\t76669.806\n33000.0\t54700.105\n30000.0\t84646.831\n40000.0\t19322.135\n20000.0\t5359.645\n55000.0\t154906.693\n17000.0\t9500.0\n32000.0\t36733.909\n7500.0\t231411.584\n21000.0\t17762.705\n25000.0\t77208.711\n45000.0\t175372.502\n130000.0\t119269.486\n45000.0\t224834.564\n26000.0\t43318.349\n92000.0\t188072.649\n75000.0\t36754.634\n70000.0\t277448.382\n50000.0\t104478.416\n120000.0\t93945.766\n40000.0\t151161.491\n85000.0\t197309.027\n61000.0\t95696.996\n15000.0\t12000.0\n12000.0\t6754.898\n30000.0\t495.303\n17000.0\t57103.895\n80000.0\t343397.247\n100000.0\t202026.112\n3000.0\t18637.69\n7500.0\t19000.0\n45000.0\t148412.065\n700.0\t4911.725\n8000.0\t852.872\n2000.0\t5967.038\n15000.0\t10903.846\n2200.0\t11502.151\n10000.0\t33000.0\n20000.0\t73276.047\n65000.0\t93525.586\n40000.0\t91753.202\n16000.0\t5900.0\n26000.0\t36800.0\n30250.0\t115101.622\n54000.0\t7266.209\n25000.0\t17000.0\n15000.0\t12036.149\n30000.0\t64352.607\n32000.0\t113019.29\n35000.0\t69823.199\n7000.0\t25405.445\n9000.0\t2500.0\n50000.0\t159773.545\n70000.0\t162000.0\n27000.0\t13000.0\n35000.0\t32483.41\n31115.0\t71000.0\n4000.0\t2426.851\n400.0\t46118.097\n55000.0\t41610.884\n35000.0\t25105.255\n30000.0\t27674.124\n62000.0\t52304.001\n90000.0\t162839.667\n40000.0\t96618.699\n85000.0\t222231.186\n11000.0\t53191.886\n20000.0\t117760.134\n55000.0\t231449.203\n60000.0\t39031.337\n14000.0\t27515.786\n45000.0\t92374.674\n15000.0\t34533.783\n23000.0\t150816.7\n1500.0\t30448.0\n4000.0\t13008.928\n25000.0\t19844.979\n5000.0\t368744.044\n90000.0\t886686.817\n90000.0\t429632.142\n20000.0\t121463.226\n48000.0\t390493.908\n150000.0\t836297.228\n6000.0\t30.471\n12000.0\t31155.435\n3500.0\t34000.0\n36000.0\t44350.926\n60000.0\t26673.242\n70000.0\t33561.137\n82000.0\t96085.477\n20000.0\t41627.431\n15000.0\t7938.872\n16000.0\t247275.374\n2700.0\t141000.0\n36000.0\t102244.77\n170000.0\t222104.681\n70000.0\t368100.42\n107000.0\t87713.825\n54000.0\t190458.706\n55000.0\t56932.305\n45000.0\t788241.776\n47000.0\t103738.726\n4000.0\t13401.952\n150000.0\t212011.111\n19000.0\t144216.468\n60000.0\t163403.799\n75000.0\t140464.664\n100000.0\t35168.966\n70000.0\t111231.041\n25000.0\t226830.568\n73000.0\t103891.409\n78000.0\t179265.204\n26000.0\t90574.188\n52000.0\t98126.565\n30000.0\t63833.449\n2000.0\t24600.832\n60000.0\t55987.321\n55000.0\t141047.179\n27000.0\t101646.581\n75000.0\t136982.834\n18000.0\t141774.679\n30000.0\t68369.434\n50000.0\t287928.194\n57000.0\t115267.375\n39000.0\t6614.28\n33000.0\t104155.843\n20000.0\t64822.796\n60000.0\t13395.939\n25000.0\t48063.435\n16000.0\t1686.429\n13000.0\t73180.723\n80000.0\t33463.969\n123000.0\t345141.403\n20000.0\t121697.323\n38000.0\t299288.605\n2000.0\t11125.849\n75000.0\t258270.008\n11500.0\t57469.467\n60000.0\t73648.228\n60000.0\t171757.863\n50000.0\t200804.534\n10000.0\t59217.789\n25000.0\t6673.422\n13000.0\t10652.035\n150000.0\t624029.371\n130000.0\t273339.556\n53000.0\t157387.195\n37000.0\t392616.625\n32000.0\t54674.226\n20000.0\t67192.859\n75000.0\t29000.0\n20000.0\t22165.608\n30000.0\t42886.719\n30000.0\t35294.47\n6000.0\t27165.581\n55000.0\t214015.089\n25000.0\t11207.13\n6500.0\t13368.437\n22000.0\t57479.076\n1000.0\t14564.027\n58000.0\t102854.431\n90000.0\t60289.912\n30000.0\t25473.093\n5000.0\t64282.312\n30000.0\t38413.606\n140000.0\t109578.115\n65000.0\t172855.065\n80000.0\t122563.539\n35000.0\t170000.0\n12000.0\t56309.766\n34200.0\t234801.895\n40000.0\t120455.994\n30000.0\t15007.991\n21000.0\t480.314\n25000.0\t4064.495\n64000.0\t101595.121\n21000.0\t26193.068\n62000.0\t107879.496\n35000.0\t29882.645\n47000.0\t12379.402\n15000.0\t24769.466\n50000.0\t150270.147\n80000.0\t116643.346\n25000.0\t51842.679\n100000.0\t242295.562\n30000.0\t24048.0\n30000.0\t212385.533\n15000.0\t40283.321\n5500.0\t159616.327\n60000.0\t129832.389\n35000.0\t16838.91\n12000.0\t68706.993\n16000.0\t119754.278\n25000.0\t117719.158\n10000.0\t50100.0\n21150.0\t39438.674\n82000.0\t190320.568\n65000.0\t17218.08\n32000.0\t152036.382\n75000.0\t140175.006\n4500.0\t7011.317\n40000.0\t49627.779\n17000.0\t7314.027\n18000.0\t122195.92\n55000.0\t223387.299\n54000.0\t128769.345\n62000.0\t215887.717\n60000.0\t165333.18\n32000.0\t85167.639\n4500.0\t146198.896\n82500.0\t237681.299\n60000.0\t74208.267\n95000.0\t250288.523\n1500.0\t7412.216\n35000.0\t113374.103\n70000.0\t255000.211\n25000.0\t20796.847\n32000.0\t80197.993\n12305.523\t36230.219\n12000.0\t52223.306\n26000.0\t90426.405\n45000.0\t136885.767\n40000.0\t75505.856\n11000.0\t48572.0\n35000.0\t41954.997\n220.0\t2040.92\n65.0\t28575.078\n55000.0\t149022.65\n70000.0\t72108.608\n95000.0\t190213.455\n60000.0\t170268.75\n20000.0\t79114.085\n6500.0\t24793.509\n18000.0\t1831.348\n50000.0\t273552.592\n28000.0\t60780.981\n9000.0\t41590.886\n85000.0\t149044.513\n20000.0\t13801.755\n70000.0\t56702.901\n15000.0\t17507.368\n75000.0\t14567.883\n3500.0\t257850.122\n21000.0\t71441.25\n17000.0\t30331.165\n6500.0\t28451.622\n27000.0\t60527.873\n5500.0\t58972.904\n53000.0\t139804.348\n90000.0\t69131.86\n13000.0\t27007.143\n30000.0\t29202.884\n26000.0\t65705.772\n25000.0\t15156.2\n45000.0\t11203.026\n600.0\t34505.11\n1500.0\t2375.097\n25000.0\t21567.853\n20000.0\t100914.445\n120000.0\t259175.788\n20000.0\t167722.31\n65000.0\t117487.473\n73000.0\t151493.655\n40000.0\t160583.018\n120000.0\t363258.859\n38000.0\t119723.358\n65000.0\t250821.495\n8000.0\t17460.02\n15000.0\t216614.388\n15000.0\t94000.0\n130000.0\t631744.56\n12500.0\t10725.228\n70000.0\t130293.714\n10000.0\t17297.244\n3500.0\t27900.0\n39000.0\t75850.624\n23000.0\t53302.314\n78000.0\t209196.298\n80000.0\t176885.658\n35000.0\t36098.382\n150000.0\t335154.643\n40000.0\t18902.015\n49000.0\t20423.389\n27000.0\t21500.0\n8000.0\t441306.145\n20000.0\t8586.376\n80000.0\t19480.739\n55000.0\t100230.832\n55000.0\t18626.419\n70000.0\t85632.458\n20000.0\t35841.901\n6900.0\t7993.039\n50000.0\t26199.517\n80000.0\t177977.226\n21000.0\t177200.0\n20000.0\t17432.163\n85000.0\t137298.489\n15000.0\t30102.717\n30000.0\t254134.91\n30000.0\t173959.438\n48000.0\t20915.465\n18000.0\t100000.0\n12000.0\t41205.099\n85000.0\t158468.292\n35000.0\t11560.806\n55000.0\t63408.614\n116000.0\t178127.76\n60000.0\t96269.812\n57000.0\t52034.889\n50000.0\t49000.0\n17900.0\t6948.633\n50000.0\t44547.681\n84000.0\t275650.703\n60000.0\t129181.83\n35000.0\t68349.884\n60000.0\t176070.171\n20000.0\t33889.159\n9000.0\t21510.851\n400.0\t100000.0\n8000.0\t1477.676\n60000.0\t17800.0\n18000.0\t26828.365\n29000.0\t21126.225\n5000.0\t328203.506\n13000.0\t1151.33\n16000.0\t109502.303\n50000.0\t49111.202\n90000.0\t237202.299\n38000.0\t29907.685\n9000.0\t4777.465\n50000.0\t30303.072\n76000.0\t69959.751\n75000.0\t42285.169\n9600.0\t4386.236\n35000.0\t25224.242\n67000.0\t25303.038\n102000.0\t147080.413\n72500.0\t162966.177\n1250.0\t21722.776\n35000.0\t42064.105\n4000.0\t36690.067\n2600.0\t32980.88\n2200.0\t21930.418\n19000.0\t141407.024\n75000.0\t248118.121\n28000.0\t5684.789\n45000.0\t82800.0\n25000.0\t56422.687\n20000.0\t86865.564\n12000.0\t114194.847\n30000.0\t27610.873\n30000.0\t41480.851\n52000.0\t204999.686\n50000.0\t10541.523\n85000.0\t315156.409\n28000.0\t77516.304\n25000.0\t39053.061\n6500.0\t4217.115\n25000.0\t13411.957\n15000.0\t69623.713\n12000.0\t38368.909\n90000.0\t250649.836\n38000.0\t207283.925\n26000.0\t206678.44\n50000.0\t40203.02\n75000.0\t335062.621\n175000.0\t264218.22\n92000.0\t631442.092\n4000.0\t4630.045\n900.0\t381.42\n13000.0\t91038.276\n30000.0\t51376.861\n68000.0\t29762.011\n27000.0\t56870.414\n45000.0\t17300.889\n15000.0\t76286.096\n70000.0\t154648.887\n100000.0\t384335.608\n70000.0\t218613.188\n20000.0\t17807.569\n65000.0\t36850.101\n45000.0\t178051.587\n30000.0\t105173.115\n14000.0\t72527.595\n50000.0\t113309.743\n37000.0\t165335.153\n70000.0\t116672.912\n85000.0\t78382.433\n40000.0\t141069.86\n90000.0\t102000.0\n47000.0\t102825.796\n20000.0\t41237.648\n48000.0\t85498.534\n45000.0\t38058.335\n12600.0\t28650.575\n25000.0\t11772.461\n50000.0\t55181.129\n51000.0\t72779.0\n43000.0\t91974.818\n50000.0\t177371.441\n30000.0\t31070.211\n80000.0\t17626.234\n50000.0\t22944.502\n75000.0\t260696.994\n60000.0\t55003.135\n11000.0\t49797.148\n45000.0\t195268.056\n100000.0\t211989.043\n43000.0\t56681.566\n13000.0\t2636.637\n10000.0\t7177.143\n20000.0\t37597.471\n8000.0\t16856.124\n20000.0\t84146.832\n50000.0\t69834.815\n40000.0\t23937.87\n45000.0\t56070.433\n150000.0\t314432.665\n85000.0\t144000.0\n17500.0\t19179.969\n30000.0\t18195.61\n86000.0\t107944.236\n68000.0\t118063.304\n35000.0\t19294.901\n18000.0\t41382.841\n3000.0\t29999.213\n28000.0\t14010.832\n2700.0\t3500.0\n56000.0\t113006.88\n30000.0\t95714.875\n28000.0\t38159.905\n45000.0\t50871.113\n18000.0\t62646.763\n30000.0\t9898.412\n25000.0\t59192.128\n12000.0\t9584.131\n60000.0\t66976.317\n135000.0\t76932.943\n60000.0\t52322.4\n15000.0\t66966.987\n35000.0\t147934.18\n40000.0\t46442.528\n50000.0\t42277.365\n19000.0\t108047.131\n40000.0\t68766.121\n50000.0\t61112.916\n17000.0\t6735.922\n9000.0\t27105.095\n5000.0\t44793.222\n20000.0\t48548.426\n80000.0\t5989.64\n10000.0\t20342.161\n1000.0\t10047.674\n37000.0\t96455.697\n7000.0\t20256.975\n7000.0\t72500.0\n4000.0\t3468.572\n15000.0\t30050.028\n25000.0\t79817.939\n133000.0\t300135.367\n200000.0\t623933.331\n20000.0\t54586.584\n155000.0\t415686.217\n23000.0\t76488.889\n19000.0\t39267.515\n75000.0\t13100.0\n11000.0\t31672.907\n85000.0\t80916.492\n8000.0\t22168.359\n10000.0\t32101.0\n40000.0\t177259.441\n15000.0\t3533.227\n15000.0\t8762.89\n21000.0\t17600.0\n27000.0\t44352.417\n27000.0\t101624.843\n165000.0\t494878.759\n165000.0\t752600.867\n200000.0\t1066969.703\n150000.0\t449326.618\n150000.0\t318502.923\n80000.0\t53825.515\n105000.0\t267045.765\n60000.0\t50877.145\n80000.0\t233093.859\n70000.0\t225990.978\n80000.0\t212874.442\n110000.0\t72178.895\n80000.0\t118880.016\n24000.0\t16290.976\n6000.0\t58000.0\n5000.0\t3263.585\n200.0\t4505.922\n12000.0\t22921.898\n3000.0\t19472.057\n11000.0\t41227.069\n4000.0\t125728.258\n70000.0\t53587.404\n12000.0\t30400.0\n2800.0\t19170.001\n5000.0\t14000.0\n3000.0\t15938.065\n8000.0\t426.224\n10500.0\t14144.0\n29000.0\t50041.732\n50000.0\t202292.902\n24000.0\t68729.358\n10000.0\t103166.989\n40000.0\t46471.023\n12500.0\t75993.061\n28000.0\t7002.261\n50000.0\t161451.538\n45000.0\t124914.842\n50000.0\t152022.101\n26000.0\t110230.332\n114.0\t30000.0\n30000.0\t74787.599\n40000.0\t87840.042\n4500.0\t10400.0\n24000.0\t42105.111\n12000.0\t3148.182\n18000.0\t24911.67\n45000.0\t10667.893\n12000.0\t21001.563\n55000.0\t6416.302\n11000.0\t64088.552\n90000.0\t14828.081\n40000.0\t36037.909\n70000.0\t23159.305\n10000.0\t3193.102\n0.025\t0.013\n70000.0\t177841.558\n50000.0\t73956.241\n17000.0\t65535.067\n10000.0\t50752.337\n22000.0\t413.454\n20000.0\t33526.835\n20000.0\t7563.728\n25000.0\t40452.643\n34000.0\t32255.44\n28000.0\t39514.713\n20000.0\t305.07\n63600.0\t19412.993\n11000.0\t59827.328\n8000.0\t23563.727\n94000.0\t54744.738\n45000.0\t53854.588\n85000.0\t183611.771\n45000.0\t73762.516\n37000.0\t100076.342\n10000.0\t10571.408\n95000.0\t76432.727\n6500.0\t12376.563\n30000.0\t114663.461\n25100.0\t29506.464\n150000.0\t603900.354\n90000.0\t524028.679\n55000.0\t346079.773\n50000.0\t10382.407\n38000.0\t10300.0\n38000.0\t34416.893\n100000.0\t100138.851\n70000.0\t19924.033\n75000.0\t367275.019\n3800.0\t28200.0\n31000.0\t68106.245\n18000.0\t17200.925\n15000.0\t33771.174\n127500.0\t354248.063\n16000.0\t20627.372\n28000.0\t33000.337\n9000.0\t44196.684\n50000.0\t75000.0\n60000.0\t61347.797\n75000.0\t114660.784\n25000.0\t30411.183\n70000.0\t32287.044\n12000.0\t75781.642\n12716.953\t18814.72\n25000.0\t56489.558\n17000.0\t129042.871\n17000.0\t1569.918\n55000.0\t34234.008\n3500.0\t28215.918\n30000.0\t136706.683\n1000.0\t10037.39\n11000.0\t23430.766\n40000.0\t55707.411\n2000.0\t390.659\n37000.0\t37962.774\n90000.0\t201596.308\n23000.0\t185991.646\n5600.0\t18469.68\n15000.0\t43848.069\n90000.0\t304320.254\n2500.0\t14400.0\n20000.0\t132675.402\n180000.0\t521311.86\n3000.0\t2807.39\n46000.0\t100860.818\n13000.0\t16929.123\n22000.0\t5271.666\n1500.0\t11098.131\n60000.0\t164433.867\n13500.0\t29027.914\n80000.0\t68514.844\n40000.0\t46546.197\n32000.0\t173398.518\n18000.0\t70687.344\n45000.0\t117615.211\n145000.0\t25819.961\n8000.0\t43000.0\n90000.0\t182290.266\n2000.0\t22179.43\n16500.0\t13620.075\n40000.0\t84601.681\n19000.0\t69631.118\n200000.0\t586090.727\n3800.0\t23689.877\n25000.0\t38748.395\n50000.0\t42792.561\n49000.0\t72700.0\n45000.0\t20350.754\n9000.0\t25000.0\n70000.0\t176104.344\n44000.0\t13681.765\n25000.0\t51702.483\n120000.0\t186053.725\n23000.0\t36642.838\n37000.0\t6482.195\n8000.0\t8279.017\n13500.0\t7060.876\n50000.0\t79958.599\n22000.0\t19351.569\n10000.0\t85300.0\n500.0\t150.277\n2600.0\t84300.0\n28000.0\t58795.814\n4000.0\t14237.0\n44000.0\t3484.331\n12000.0\t0.023\n22000.0\t92542.418\n17700.0\t30987.695\n1500.0\t373.967\n15000.0\t51053.787\n5000.0\t15116.634\n16000.0\t68411.275\n60000.0\t93375.151\n120000.0\t169956.806\n14000.0\t320145.693\n10000.0\t57500.0\n65000.0\t117758.5\n40000.0\t190212.113\n4000.0\t9304.609\n60000.0\t33956.608\n6500.0\t12633.747\n2000.0\t4601.043\n80000.0\t78000.586\n6500.0\t31899.0\n29000.0\t115603.229\n8000.0\t3432.342\n7000.0\t8373.585\n25000.0\t30114.487\n40000.0\t70100.0\n2600.0\t119500.0\n72000.0\t37317.558\n22000.0\t84772.742\n48000.0\t35743.308\n16500.0\t16942.795\n25000.0\t122644.82\n17000.0\t72070.731\n60000.0\t74541.707\n600.0\t4000.0\n40000.0\t95149.435\n15000.0\t29331.068\n28000.0\t30016.165\n15000.0\t61399.552\n25485.0\t29548.291\n65000.0\t43545.364\n40000.0\t145896.422\n13000.0\t35763.605\n12000.0\t89800.0\n30000.0\t13001.257\n50000.0\t16671.505\n8500.0\t5001.655\n1200.0\t7000.0\n80000.0\t159212.469\n20000.0\t70992.898\n860.0\t2451.545\n19000.0\t70067.909\n12000.0\t24829.644\n85000.0\t160388.063\n3000.0\t20966.644\n70000.0\t19870.567\n60000.0\t50650.079\n9000.0\t23936.908\n25000.0\t122489.822\n11000.0\t34872.033\n40000.0\t107458.785\n1000.0\t17985.893\n2000.0\t11833.696\n38000.0\t17380.126\n31000.0\t24185.781\n55000.0\t168167.691\n80000.0\t214104.62\n22000.0\t35424.826\n80000.0\t294804.195\n10000.0\t20766.616\n17000.0\t63102.666\n5000.0\t17768.757\n56000.0\t57223.89\n5000.0\t11642.254\n35000.0\t75395.048\n3500.0\t9482.579\n40000.0\t27053.815\n68000.0\t71069.884\n75000.0\t51142.659\n19000.0\t40846.082\n3705.538\t62548.947\n22000.0\t189833.357\n16000.0\t66468.332\n40000.0\t30199.105\n30000.0\t30536.013\n17000.0\t19300.0\n65000.0\t89456.761\n1650.0\t30500.0\n30000.0\t50451.307\n45000.0\t60222.298\n13000.0\t37664.855\n50000.0\t66002.004\n5000.0\t38275.483\n22000.0\t22400.154\n75000.0\t54249.294\n35000.0\t86369.815\n26000.0\t57891.803\n18000.0\t676.698\n11000.0\t16951.798\n15000.0\t35007.18\n15000.0\t17080.167\n10000.0\t8801.94\n35866.397\t20217.08\n60000.0\t35431.113\n35000.0\t31755.742\n30000.0\t180622.424\n4000.0\t8200.0\n27000.0\t25023.434\n80000.0\t145771.527\n9000.0\t17096.053\n40000.0\t54682.547\n42000.0\t63781.81\n2000.0\t18344.729\n40000.0\t138259.062\n9400.0\t60000.0\n4638.783\t11000.0\n14000.0\t30749.142\n13000.0\t7820.688\n14000.0\t18090.181\n5000.0\t782.102\n12000.0\t21133.087\n50000.0\t38955.598\n80000.0\t91188.905\n149000.0\t64459.316\n8250.0\t30000.0\n35000.0\t40263.02\n2000.0\t18016.29\n52000.0\t609841.637\n23000.0\t16123.851\n24000.0\t87055.349\n32000.0\t97918.663\n35000.0\t68915.888\n18000.0\t12000.0\n30000.0\t58405.313\n22000.0\t17709.155\n80000.0\t230685.453\n35000.0\t99423.521\n75000.0\t215663.859\n60000.0\t71073.932\n15000.0\t46770.602\n100000.0\t169327.687\n1500.0\t11806.119\n100000.0\t7103.973\n3200.0\t8000.0\n25000.0\t10589.102\n30000.0\t19204.929\n60000.0\t119940.815\n15000.0\t50000.0\n28000.0\t31596.911\n2380.0\t8176.544\n37000.0\t63800.345\n10000.0\t91196.419\n43000.0\t68696.77\n31000.0\t41512.007\n36000.0\t74000.0\n20000.0\t16974.459\n30000.0\t140161.792\n5000.0\t41833.347\n40000.0\t24332.324\n50000.0\t9851.61\n45000.0\t21009.18\n15000.0\t52970.014\n13800.0\t52293.982\n35000.0\t15000.0\n50000.0\t56714.147\n5500.0\t15700.0\n10800.0\t113857.533\n35000.0\t25871.834\n25000.0\t50671.85\n13000.0\t44726.644\n50000.0\t44434.439\n25000.0\t56505.065\n80000.0\t34566.746\n40000.0\t45916.769\n6000.0\t39846.344\n32000.0\t48814.909\n35000.0\t45479.11\n0.008\t0.016\n8000.0\t6739.141\n18000.0\t101564.935\n11000.0\t72778.712\n115000.0\t77628.265\n50000.0\t100020.092\n32000.0\t18552.46\n84000.0\t123307.945\n2000.0\t120.62\n70000.0\t113280.098\n20000.0\t13854.0\n50000.0\t60209.334\n65000.0\t128107.642\n62000.0\t18720.175\n20000.0\t10442.808\n12300.0\t84460.846\n11000.0\t13110.448\n19000.0\t110879.513\n37000.0\t113086.475\n200000.0\t1025491.11\n14000.0\t19800.0\n85000.0\t71485.043\n63000.0\t25052.0\n15000.0\t42000.0\n6000.0\t44703.995\n62000.0\t41819.064\n9000.0\t32973.937\n80000.0\t163733.697\n80000.0\t74901.339\n25000.0\t15843.608\n14000.0\t38574.362\n50000.0\t58900.031\n14000.0\t34793.16\n2000.0\t653.621\n30000.0\t48428.063\n18000.0\t26527.51\n15000.0\t10443.316\n25000.0\t41604.473\n38000.0\t197011.982\n500.0\t603.943\n80341.0\t127814.609\n14000.0\t22852.638\n25000.0\t2336.172\n15000.0\t377910.544\n45000.0\t9323.833\n41677.699\t187479.518\n35000.0\t91353.501\n1000.0\t24475.416\n57000.0\t16991.902\n3400.0\t31063.038\n8000.0\t10848.783\n7000.0\t31430.334\n25000.0\t80936.232\n75000.0\t13596.911\n64000.0\t74608.57\n25000.0\t70442.94\n50000.0\t6808.55\n16000.0\t14822.346\n20000.0\t20211.394\n55000.0\t14375.181\n30000.0\t34742.066\n29000.0\t16930.185\n10000.0\t598.645\n20000.0\t39300.0\n11000.0\t38105.395\n2000.0\t1431.623\n7000.0\t8900.0\n0.007\t0.005\n2000.0\t5364.858\n80000.0\t178066.569\n35000.0\t85416.905\n150000.0\t309979.994\n20500.0\t10089.373\n2600.0\t2850.263\n10000.0\t17500.0\n8000.0\t458.232\n2000.0\t622.806\n5000.0\t16174.377\n27000.0\t17286.299\n30000.0\t31148.328\n8000.0\t2275.557\n25000.0\t11137.801\n130000.0\t185258.983\n45000.0\t42487.39\n5000.0\t1296.184\n8000.0\t143.451\n33000.0\t269958.228\n20000.0\t27640.028\n300.0\t8000.0\n12000.0\t43493.123\n4500.0\t27092.88\n1000.0\t274.661\n6000.0\t18750.246\n25000.0\t27645.491\n60000.0\t73174.566\n40000.0\t7400.0\n7000.0\t10229.331\n12500.0\t23367.586\n150000.0\t356613.439\n30000.0\t22211.426\n150000.0\t385680.446\n17000.0\t16980.098\n86000.0\t14373.825\n35000.0\t43650.785\n24000.0\t23321.954\n35000.0\t13678.913\n20000.0\t57588.485\n15000.0\t20.38\n1000.0\t1678.874\n35000.0\t72436.439\n19000.0\t18755.936\n40000.0\t22433.915\n6000.0\t2944.752\n20000.0\t36620.508\n55000.0\t17869.048\n22000.0\t147880.543\n7000.0\t560.069\n110000.0\t103951.461\n8000.0\t18948.425\n16000.0\t76514.05\n25000.0\t14109.284\n18000.0\t25739.015\n50000.0\t155446.362\n12000.0\t40855.419\n1500.0\t2300.0\n6000.0\t69.497\n50000.0\t106303.988\n1000.0\t7.202\n11000.0\t2807.854\n1600.0\t5400.0\n32000.0\t52277.485\n80000.0\t10166.502\n12000.0\t37170.057\n10000.0\t25754.284\n20000.0\t7000.0\n14000.0\t25482.931\n20000.0\t21170.563\n30000.0\t35078.241\n16000.0\t50007.546\n3000.0\t3830.137\n6000.0\t2899.975\n7000.0\t6230.276\n5000.0\t4040.588\n15000.0\t21000.0\n15000.0\t14867.514\n15000.0\t30226.144\n7000.0\t2062.066\n35000.0\t12506.188\n2600.0\t553.198\n6000.0\t18197.398\n175000.0\t735099.082\n200000.0\t769653.595\n35000.0\t19478.106\n25000.0\t36351.35\n26000.0\t28780.255\n12000.0\t23006.849\n50000.0\t69425.966\n3500.0\t113.783\n2053.648\t500.0\n700.0\t7830.611\n300.0\t1750.211\n18000.0\t9495.408\n28000.0\t64445.708\n60000.0\t244082.376\n38000.0\t5410.749\n40000.0\t9793.496\n7.0\t424.76\n5800.0\t7000.0\n20000.0\t50907.234\n24000.0\t14782.676\n7400.0\t17000.0\n20000.0\t10337.477\n20000.0\t149281.606\n60000.0\t26288.32\n9000.0\t4350.774\n8000.0\t22593.409\n11000.0\t13196.245\n15000.0\t100734.718\n500.0\t33456.317\n31000.0\t27388.767\n30000.0\t100491.683\n800.0\t1984.662\n80000.0\t96105.964\n4000.0\t866.999\n8000.0\t29010.817\n26000.0\t183293.131\n12500.0\t20416.563\n7000.0\t7292.175\n57000.0\t28283.637\n6500.0\t2025.032\n20000.0\t75597.042\n10000.0\t15795.189\n20000.0\t27728.118\n12000.0\t5542.025\n9000.0\t83304.33\n60000.0\t124596.398\n23000.0\t0.012\n35000.0\t22034.832\n5000.0\t12232.628\n175000.0\t302469.017\n20000.0\t135680.0\n20000.0\t13391.174\n26000.0\t38793.283\n10000.0\t25605.015\n8000.0\t12671.3\n20000.0\t12398.628\n40000.0\t10959.475\n20000.0\t34560.577\n8200.0\t286214.286\n3000.0\t7282.851\n2000.0\t2506.446\n35000.0\t73034.46\n28000.0\t8888.143\n6000.0\t6852.45\n50000.0\t12764.201\n10000.0\t29450.919\n28000.0\t92380.927\n25000.0\t15431.177\n175000.0\t381509.87\n9000.0\t2955.039\n450.0\t973.525\n20000.0\t16605.763\n1000.0\t10013.424\n30000.0\t45554.533\n20000.0\t11341.016\n5000.0\t140.666\n850.0\t819.939\n5000.0\t5476.06\n6000.0\t3283.371\n2686.0\t6600.0\n8000.0\t27187.653\n25000.0\t10719.357\n20000.0\t60000.0\n56000.0\t12923.936\n5000.0\t1980.338\n6000.0\t25059.64\n16000.0\t29381.649\n9000.0\t34573.78\n6000.0\t4398.989\n15000.0\t9902.115\n30000.0\t21800.302\n8000.0\t21028.755\n3500.0\t14000.0\n20000.0\t117224.271\n39000.0\t38869.464\n9250.0\t29174.648\n4700.0\t8025.872\n0.03\t0.103\n8500.0\t8936.663\n35000.0\t69701.637\n13000.0\t27500.0\n100000.0\t100086.793\n41000.0\t91636.986\n78146.652\t60000.0\n4000.0\t530.048\n65000.0\t44091.067\n2000.0\t5048.693\n9500.0\t17164.377\n27000.0\t21148.829\n6500.0\t54215.416\n40000.0\t16872.671\n7000.0\t4720.371\n20000.0\t109862.682\n12000.0\t20138.836\n15000.0\t67182.787\n6000.0\t57231.524\n30000.0\t14000.0\n70000.0\t104945.765\n70000.0\t319131.05\n30000.0\t90810.892\n24000.0\t13700.0\n36500.0\t21834.845\n60000.0\t87784.194\n20000.0\t136267.476\n26000.0\t28818.995\n1500.0\t712.294\n15000.0\t46905.889\n12000.0\t61141.03\n20000.0\t17280.326\n15000.0\t55184.721\n2700.0\t37799.643\n19000.0\t4750.0\n60000.0\t31720.158\n5000.0\t7230.0\n45000.0\t38399.961\n5000.0\t9760.104\n18000.0\t382.174\n130000.0\t371940.071\n60000.0\t62357.9\n30000.0\t210819.611\n25000.0\t13000.0\n11000.0\t23978.402\n76000.0\t35134.82\n30000.0\t15368.897\n2300.0\t11000.0\n28000.0\t8345.056\n14000.0\t32645.546\n10000.0\t37402.877\n9000.0\t1046.166\n200000.0\t325233.863\n14000.0\t5108.82\n35000.0\t155545.279\n100000.0\t68688.831\n1000.0\t10.018\n50000.0\t709827.462\n40000.0\t317375.031\n32000.0\t40382.659\n35000.0\t27409.889\n150000.0\t413106.17\n15000.0\t32721.635\n16000.0\t0.012\n100000.0\t150166.126\n50000.0\t40828.54\n230.0\t2260.712\n25000.0\t17193.231\n16800.0\t2281.089\n1000.0\t7800.0\n700.0\t1667.192\n17000.0\t55534.455\n15500.0\t1237.615\n35000.0\t459270.619\n125000.0\t232713.139\n3000.0\t3076.82\n3500.0\t13007.551\n6500.0\t1548.955\n100.0\t10178.331\n40000.0\t38172.5\n50000.0\t36348.784\n12000.0\t31179.516\n17000.0\t14899.417\n15000.0\t35097.815\n10000.0\t44460.85\n150000.0\t292817.841\n33000.0\t20645.327\n70000.0\t171844.84\n20000.0\t51416.464\n23600.0\t102391.382\n40000.0\t186167.139\n7500.0\t60722.734\n80000.0\t122444.772\n16000.0\t31556.061\n237000.0\t2787965.087\n1250.0\t8500.0\n14000.0\t6413.915\n23000.0\t10827.816\n10000.0\t295.75\n3000.0\t19184.015\n69000.0\t543513.985\n20000.0\t31678.778\n18000.0\t16702.864\n80000.0\t157107.755\n170000.0\t400062.763\n47000.0\t10539.0\n8500.0\t34411.24\n7000.0\t1100.0\n200000.0\t310669.54\n24000.0\t12372.41\n3000.0\t23144.499\n24000.0\t8434.146\n35000.0\t4651.977\n2500.0\t107.559\n32000.0\t27635.305\n6000.0\t2025.238\n75000.0\t61458.982\n45000.0\t57881.056\n32000.0\t40222.729\n38000.0\t205298.907\n20000.0\t41596.251\n18000.0\t65070.412\n180.0\t900.0\n12000.0\t10652.498\n23000.0\t18653.615\n300.0\t7808.524\n5000.0\t19905.359\n12500.0\t1227.324\n20000.0\t5530.764\n3000.0\t10400.0\n20000.0\t17436.509\n23000.0\t9366.227\n25000.0\t777.423\n38000.0\t635.096\n3950.0\t8000.0\n7000.0\t14011.454\n12000.0\t36450.736\n60000.0\t47664.559\n15000.0\t317.0\n1000.0\t1744.858\n0.004\t0.025\n40000.0\t12206.028\n100000.0\t242988.466\n20000.0\t18253.415\n15000.0\t16633.035\n53000.0\t126690.726\n11000.0\t68233.629\n8000.0\t10629.321\n10000.0\t42333.295\n30000.0\t33333.531\n40000.0\t60462.347\n29000.0\t309208.309\n26000.0\t67918.658\n85000.0\t219103.655\n32000.0\t69055.695\n25000.0\t163670.0\n35000.0\t92219.31\n60000.0\t122233.971\n30000.0\t66486.08\n25000.0\t114977.104\n100000.0\t94882.889\n36000.0\t64572.262\n17000.0\t20455.276\n18500.0\t31912.793\n37000.0\t154026.136\n28000.0\t45236.543\n3716.946\t5000.0\n20000.0\t5210.988\n75000.0\t443140.005\n35000.0\t35323.292\n28000.0\t96188.903\n82000.0\t89792.502\n20000.0\t31327.899\n75000.0\t5409.517\n15000.0\t40105.542\n1250.0\t3412.497\n30000.0\t55583.804\n12000.0\t6814.789\n15.0\t193355.8\n1500.0\t32.0\n68000.0\t698491.347\n1700.0\t1943.649\n22000.0\t13555.988\n90000.0\t10372.291\n14000.0\t18535.191\n15000.0\t39421.467\n15000.0\t76.382\n16000.0\t53977.25\n3000.0\t1200.0\n25000.0\t5778.353\n3500.0\t20659.423\n40000.0\t28169.671\n39000.0\t101229.792\n220000.0\t1519557.91\n58000.0\t85280.25\n3000.0\t2357.852\n32000.0\t3566.637\n7500.0\t26096.852\n2000.0\t124.494\n2500.0\t10000.0\n40000.0\t129540.499\n14000.0\t10424.47\n24000.0\t21049.053\n5000.0\t15000.0\n6000.0\t12000.0\n40000.0\t28972.508\n16000.0\t15427.192\n10000.0\t9.069\n19000.0\t29922.472\n7000.0\t39462.438\n3768.785\t8000.0\n2000.0\t33965.843\n800.0\t2816.116\n10000.0\t5164.404\n18000.0\t36133.014\n15000.0\t6405.245\n3000.0\t302.204\n17000.0\t8720.0\n1300.0\t639.0\n10000.0\t47536.959\n7300.0\t10329.747\n12000.0\t42345.36\n2500.0\t3200.0\n3500.0\t12000.0\n8000.0\t589.304\n10000.0\t29392.418\n1987.65\t19152.48\n52000.0\t52826.594\n17000.0\t29536.299\n70000.0\t39041.505\n34000.0\t19693.891\n28000.0\t669.276\n12500.0\t27206.12\n5000.0\t13269.963\n1000.0\t852.206\n800.0\t62.852\n7000.0\t46.488\n150000.0\t215283.742\n3800.0\t111.731\n3500.0\t12800.0\n4000.0\t36000.0\n160000.0\t825532.764\n6000.0\t869.325\n31000.0\t15134.293\n40000.0\t136000.0\n110000.0\t293329.073\n80000.0\t274470.394\n20000.0\t65464.324\n100000.0\t170432.927\n40000.0\t51070.807\n5000.0\t5129.058\n10000.0\t2995.811\n17000.0\t10000.0\n33000.0\t14000.0\n3000.0\t4109.095\n6000.0\t6670.712\n6500.0\t1521.261\n16000.0\t47801.389\n15000.0\t8459.458\n2000.0\t54.207\n27000.0\t29000.0\n1250.0\t11000.0\n0.011\t0.011\n10000.0\t1631.839\n950.0\t814.666\n10000.0\t13835.13\n20000.0\t54956.14\n3800.0\t14.873\n4100.0\t36000.0\n8500.0\t4440.055\n5000.0\t12200.0\n7000.0\t1429.299\n500.0\t17000.0\n85.0\t30859.0\n23000.0\t5837.674\n38000.0\t28121.1\n10000.0\t4069.09\n21000.0\t10011.05\n5000.0\t17872.796\n12000.0\t4922.166\n15000.0\t23.0\n32000.0\t18409.891\n12000.0\t4884.663\n12000.0\t54000.0\n6000.0\t20400.0\n20000.0\t1675.706\n1000.0\t2057.193\n95000.0\t226497.209\n40000.0\t90029.656\n52000.0\t216485.654\n5500.0\t4865.0\n25000.0\t3052.0\n16000.0\t11301.649\n15000.0\t75700.498\n7500.0\t32392.047\n20000.0\t37672.35\n2000.0\t7800.0\n7000.0\t1246.141\n25000.0\t20719.451\n70000.0\t134748.021\n20000.0\t49779.728\n3000.0\t15369.573\n1644.736\t7433.101\n55000.0\t11466.088\n7500.0\t4245.87\n12000.0\t17292.381\n14000.0\t21409.028\n27000.0\t20158.808\n13000.0\t754.249\n3500.0\t44.462\n35000.0\t77477.008\n25000.0\t23580.0\n40000.0\t126248.813\n35000.0\t93246.388\n3700.0\t2956.0\n55000.0\t152263.88\n210.0\t5000.0\n35000.0\t39340.177\n20000.0\t60072.596\n60000.0\t300228.084\n7500.0\t3347.647\n15000.0\t5217.498\n20.0\t99.0\n25530.0\t20080.02\n4500.0\t3606.395\n150000.0\t599045.96\n54000.0\t155010.032\n30000.0\t51132.598\n135000.0\t361832.4\n45000.0\t131183.53\n65000.0\t128905.366\n75000.0\t296339.527\n110000.0\t407711.549\n210000.0\t459359.555\n140000.0\t431971.116\n36000.0\t160000.0\n15000.0\t5024.782\n25000.0\t6500.0\n5000.0\t42365.581\n115000.0\t378882.411\n15000.0\t22730.842\n23000.0\t86930.411\n60000.0\t264118.201\n42000.0\t270248.367\n967.686\t4270.0\n50000.0\t260095.987\n100000.0\t278731.369\n200000.0\t1108561.013\n8000.0\t74952.305\n100000.0\t288347.692\n40000.0\t224920.315\n75000.0\t98159.963\n117000.0\t261930.431\n10000.0\t6110.0\n44000.0\t48190.704\n75000.0\t226904.017\n8000.0\t27362.712\n50200.0\t127869.379\n130000.0\t321887.208\n32000.0\t42045.846\n17000.0\t43165.571\n45000.0\t2154.54\n60000.0\t204594.016\n20000.0\t32005.248\n80000.0\t169852.759\n49900.0\t26121.638\n60000.0\t78309.131\n32000.0\t83615.414\n195000.0\t1123746.996\n40000.0\t58785.18\n1800.0\t67738.09\n22000.0\t24188.922\n80000.0\t271430.189\n0.007\t0.007\n12000.0\t1644.755\n3000.0\t22.0\n50000.0\t83761.844\n18000.0\t2945.6\n112000.0\t237382.724\n260000.0\t591794.936\n69000.0\t86387.857\n22000.0\t12000.0\n2000.0\t13831.503\n150.0\t2891.288\n1455.0\t2620.0\n110000.0\t299268.508\n100000.0\t310650.585\n35000.0\t60251.371\n40000.0\t97552.05\n58000.0\t71664.962\n60000.0\t137551.594\n85000.0\t112483.764\n3500.0\t34705.85\n4500.0\t744.816\n9000.0\t771.499\n1000.0\t9000.0\n1100.0\t1400.0\n3000.0\t18492.362\n25000.0\t10070.0\n20000.0\t80547.866\n4000.0\t14400.0\n24000.0\t4562.146\n7000.0\t8220.215\n120000.0\t227817.248\n8000.0\t39187.783\n225000.0\t624026.776\n19000.0\t49830.607\n80000.0\t140073.39\n30000.0\t159291.809\n24000.0\t23081.726\n20000.0\t24145.613\n3000.0\t177512.032\n20000.0\t136150.434\n40000.0\t97138.686\n10000.0\t7022.728\n110000.0\t563749.323\n80000.0\t201584.141\n25000.0\t147780.44\n65000.0\t211780.824\n10000.0\t16153.593\n31.192\t10.0\n15000.0\t9455.232\n55000.0\t89519.773\n11000.0\t2200.0\n8000.0\t20000.0\n10000.0\t66821.036\n27000.0\t76000.0\n120000.0\t48668.907\n2000.0\t563.706\n144000.0\t229147.509\n1250.0\t6000.0\n2627.0\t5363.0\n30000.0\t102820.008\n18000.0\t871.279\n30000.0\t51148.651\n2361.0\t6892.0\n24000.0\t83188.165\n200.0\t2200.0\n2160.0\t9132.0\n2000.0\t4000.0\n1200.0\t2736.0\n8000.0\t6491.24\n25000.0\t19829.957\n500.0\t4242.978\n20000.0\t4634.062\n3000.0\t103.735\n2000.0\t572.809\n14000.0\t1755.212\n18000.0\t47088.99\n8000.0\t18124.262\n10000.0\t33583.175\n100000.0\t167805.466\n22000.0\t9479.718\n18000.0\t35692.92\n8000.0\t3453.043\n13000.0\t327803.731\n38000.0\t252276.927\n70000.0\t67112.664\n50000.0\t105197.635\n3000.0\t6804.016\n20000.0\t346.594\n2000.0\t7871.522\n14000.0\t46.495\n170000.0\t185770.16\n209000.0\t303025.485\n7000.0\t382.946\n3860.0\t64076.736\n135000.0\t245724.603\n200000.0\t219851.172\n70000.0\t202466.756\n9500.0\t120.0\n2500.0\t324.138\n80000.0\t254455.986\n15000.0\t414211.549\n15000.0\t20529.194\n25000.0\t93617.009\n12500.0\t1083.683\n30000.0\t2527.904\n32000.0\t147332.697\n500.0\t98.017\n5000.0\t2614.773\n3500.0\t4159.678\n90000.0\t484635.76\n25000.0\t36993.168\n4000.0\t41424.067\n42000.0\t11087.569\n50000.0\t144492.83\n3500.0\t16566.24\n6800.0\t7103.838\n30000.0\t8454.301\n5000.0\t5476.793\n2500.0\t71.904\n12000.0\t12902.79\n1000.0\t464.0\n7000.0\t453.079\n50000.0\t28931.401\n13000.0\t9789.9\n65.0\t416.498\n6000.0\t9000.0\n800.0\t1001.437\n14000.0\t439.564\n165000.0\t389681.935\n20000.0\t2297.493\n92000.0\t304654.182\n25000.0\t48531.47\n30000.0\t130786.397\n37000.0\t96047.633\n15000.0\t27462.041\n20000.0\t45636.368\n1300.0\t354.704\n30000.0\t108609.31\n2000.0\t1672.73\n4000.0\t1104.682\n36000.0\t83160.734\n3000.0\t748.453\n200000.0\t559852.396\n70000.0\t215529.201\n1500.0\t97009.15\n66000.0\t57777.106\n35000.0\t59901.913\n250000.0\t1084939.099\n130000.0\t276572.938\n105000.0\t716392.705\n50000.0\t41037.742\n250000.0\t1021103.568\n8000.0\t2019.009\n150000.0\t665692.281\n2400.0\t5731.103\n135000.0\t585178.928\n52000.0\t75450.437\n225000.0\t662845.518\n130000.0\t61648.5\n35000.0\t31083.599\n42000.0\t46221.189\n260000.0\t284139.1\n40000.0\t173930.596\n160000.0\t353624.124\n42000.0\t89162.162\n90000.0\t16178.959\n80000.0\t90874.57\n16000.0\t40492.759\n25000.0\t124272.124\n250.0\t4186.931\n150000.0\t38992.758\n40000.0\t85412.898\n5000.0\t25562.924\n63000.0\t183953.723\n30000.0\t63782.078\n35000.0\t150483.765\n80000.0\t214918.407\n20000.0\t17.479\n120000.0\t829000.0\n50000.0\t142851.197\n35000.0\t24159.934\n19000.0\t6928.068\n21000.0\t970.816\n3500.0\t19504.039\n2000.0\t841.733\n30000.0\t14460.0\n125000.0\t626137.675\n35000.0\t117000.0\n8000.0\t10130.0\n15000.0\t59389.433\n0.25\t0.203\n650.0\t33.245\n20000.0\t216197.492\n75000.0\t132274.484\n70000.0\t160112.671\n110000.0\t337580.051\n10000.0\t17511.906\n40000.0\t36893.721\n190000.0\t467365.246\n13000.0\t98441.954\n4000.0\t146.402\n200.0\t2295.733\n312.0\t1281.176\n75000.0\t342695.435\n3200.0\t5332.926\n100.0\t1776.935\n19000.0\t35387.212\n2000.0\t9172.0\n10000.0\t1759.252\n32500.0\t288383.523\n47000.0\t157887.643\n38000.0\t114156.23\n27000.0\t85564.31\n145000.0\t694713.38\n12500.0\t3878.993\n1000.0\t623.791\n30000.0\t13521.829\n6600.0\t37710.61\n12000.0\t22939.027\n250000.0\t958400.0\n150000.0\t301000.0\n255000.0\t89289.91\n66000.0\t177584.879\n12000.0\t100000.0\n25000.0\t34942.188\n6000.0\t7518.876\n95000.0\t877244.782\n17000.0\t24922.237\n55000.0\t187361.754\n45000.0\t160078.586\n750.0\t78.396\n28000.0\t16374.328\n125000.0\t334615.0\n170000.0\t396600.0\n13000.0\t8026.971\n134.005\t1332.231\n75000.0\t152930.623\n30000.0\t151119.219\n25000.0\t23057.115\n14350.531\t3964.682\n6000.0\t399.611\n28000.0\t60700.0\n20000.0\t17425.0\n30000.0\t36160.375\n85000.0\t208076.205\n65000.0\t156974.557\n35000.0\t82087.155\n30000.0\t47042.0\n10000.0\t17273.593\n70000.0\t18662.027\n50000.0\t224803.475\n21000.0\t72417.394\n50000.0\t110206.216\n25000.0\t15478.8\n250.0\t3542.353\n4000.0\t355.688\n12000.0\t35485.056\n20000.0\t52302.796\n12000.0\t4939.939\n93000.0\t482860.185\n30000.0\t15395.087\n12000.0\t11212.294\n185000.0\t538983.207\n12000.0\t55260.558\n28000.0\t40547.44\n200000.0\t743559.607\n150000.0\t245527.149\n39000.0\t35287.788\n7400.0\t21817.298\n19100.0\t5728.213\n8000.0\t1997.807\n85000.0\t183018.522\n40000.0\t60965.854\n37000.0\t95404.397\n56000.0\t142044.638\n11000.0\t2832.826\n20000.0\t30426.096\n45000.0\t165184.237\n25000.0\t10324.441\n105000.0\t351040.419\n40000.0\t55247.881\n175000.0\t150962.475\n42000.0\t201585.328\n15000.0\t37930.465\n15000.0\t78054.825\n5000.0\t3099.314\n40000.0\t44907.26\n28000.0\t10126.458\n20000.0\t177243.185\n17000.0\t127730.736\n379.0\t4358.0\n90000.0\t232617.43\n130000.0\t150406.466\n12000.0\t96070.507\n9000.0\t18663.238\n6000.0\t19560.274\n40000.0\t74597.643\n100000.0\t425368.238\n200000.0\t1215439.994\n32000.0\t28258.06\n115000.0\t286140.7\n180000.0\t407602.906\n20000.0\t24261.569\n200000.0\t491868.548\n44500.0\t232324.128\n160000.0\t433677.183\n95000.0\t114178.613\n20000.0\t1969.193\n18000.0\t8038.061\n50000.0\t38502.34\n55000.0\t9489.829\n75000.0\t691210.692\n23000.0\t33372.606\n26000.0\t29657.751\n100.0\t27000.0\n13400.0\t16700.0\n24000.0\t30551.495\n130000.0\t403170.142\n30000.0\t64626.786\n50000.0\t234989.584\n57000.0\t149217.355\n65000.0\t240159.255\n13000.0\t114956.699\n7000.0\t6038.942\n79000.0\t149673.788\n50000.0\t549368.315\n25000.0\t27603.069\n200000.0\t531865.0\n60000.0\t118338.361\n30000.0\t53909.751\n1000.0\t34522.221\n69000.0\t112265.139\n40000.0\t22044.277\n30000.0\t40346.186\n58000.0\t50365.377\n79000.0\t355692.76\n130000.0\t371876.278\n30000.0\t196114.57\n5000.0\t205703.818\n44000.0\t63327.201\n65000.0\t275293.45\n19000.0\t2119.994\n10000.0\t2154.696\n10000.0\t3665.069\n8000.0\t5634.828\n41000.0\t7448.385\n300.0\t2074.0\n50000.0\t120081.841\n10000.0\t136836.156\n15000.0\t133432.856\n500.0\t171.76\n25000.0\t77278.331\n36000.0\t3003.296\n120000.0\t286168.572\n14000.0\t13551.174\n75000.0\t117698.894\n12000.0\t81272.766\n60000.0\t218340.595\n6400.0\t35057.696\n6500.0\t17693.675\n100000.0\t312573.423\n120000.0\t415440.673\n20000.0\t187000.0\n90000.0\t174578.751\n170000.0\t644571.402\n150000.0\t378858.34\n30000.0\t108.348\n1000.0\t101758.49\n30000.0\t54819.301\n85000.0\t358375.603\n65000.0\t179379.533\n40000.0\t79700.0\n20000.0\t47241.945\n130000.0\t117831.631\n15000.0\t145000.0\n176000.003\t183987.723\n94000.0\t95311.434\n7000.0\t48126.384\n60000.0\t107139.399\n25000.0\t63100.0\n25000.0\t99357.138\n14000.0\t85446.075\n7000.0\t167221.571\n105000.0\t347434.178\n20000.0\t16863.583\n4798.235\t209.696\n135000.0\t282570.682\n80000.0\t126546.518\n4800.0\t10337.387\n10000.0\t45.779\n0.01\t10000.0\n5000.0\t4074.023\n40000.0\t24719.215\n8.0\t469.947\n7000.0\t36433.975\n17000.0\t9627.492\n10000.0\t303.877\n68000.0\t68267.862\n110000.0\t125537.191\n42000.0\t180274.123\n145000.0\t746921.274\n75000.0\t59418.613\n195000.0\t197687.603\n145000.0\t306941.67\n4000.0\t25345.0\n20000.0\t32204.03\n17000.0\t73244.881\n6900.0\t44287.131\n3000.0\t77712.439\n45000.0\t82966.152\n10000.0\t4417.58\n22000.0\t77112.176\n35000.0\t116980.662\n45000.0\t376141.306\n14000.0\t11417.362\n60000.0\t105200.903\n40000.0\t41863.726\n165000.0\t471222.889\n21000.0\t205738.714\n61000.0\t441809.77\n30000.0\t114281.051\n130000.0\t243843.127\n145000.0\t609123.048\n145000.0\t272912.43\n5000.0\t142817.992\n102000.0\t130482.868\n16000.0\t68263.166\n6000.0\t13231.461\n25000.0\t8784.318\n3000.0\t11947.954\n1800.0\t21107.746\n850.0\t1243.961\n2500.0\t3325.038\n750.0\t4007.792\n125.0\t3200.0\n500.0\t845.188\n13000.0\t33400.0\n4000.0\t44349.0\n33000.0\t140470.746\n12000.0\t12077.441\n11000.0\t32935.319\n125000.0\t362637.473\n8900.0\t19839.492\n15000.0\t19422.261\n10000.0\t28883.511\n155000.0\t440603.537\n38000.0\t98337.295\n70000.0\t58058.367\n6500.0\t2401.51\n31000.0\t161772.375\n35000.0\t21819.348\n14000.0\t2474.0\n6000.0\t32438.988\n120000.0\t609016.565\n10000.0\t9636.289\n14000.0\t24637.469\n25000.0\t119772.232\n10500.0\t123.509\n45000.0\t101702.06\n35000.0\t84606.03\n35000.0\t88058.786\n900.0\t25.0\n930.0\t30.905\n210000.0\t1091405.097\n2000.0\t13101.672\n5000.0\t9206.47\n76000.0\t970761.885\n1100.0\t4105.187\n45000.0\t30353.232\n12000.0\t9622.846\n38000.0\t90247.624\n120000.0\t242688.965\n15000.0\t35485.608\n13300.0\t5380.251\n15000.0\t15608.545\n12000.0\t66.351\n40000.0\t132820.716\n56000.0\t19701.164\n125000.0\t477200.0\n280000.0\t1405403.694\n40000.0\t169837.01\n65000.0\t71154.592\n170000.0\t714766.572\n7700.0\t1072.602\n12000.0\t32726.956\n130000.0\t847423.452\n200000.0\t705717.432\n180000.0\t758539.785\n130000.0\t519311.965\n6000.0\t31.081\n3800.0\t16800.0\n10000.0\t21587.7\n1500.0\t1165.882\n175000.0\t331926.147\n100000.0\t392000.694\n12000.0\t15008.161\n13000.0\t48065.672\n50000.0\t122915.111\n20000.0\t46089.287\n2000.0\t0.007\n25000.0\t71009.334\n40000.0\t95020.213\n32000.0\t126041.322\n20000.0\t16549.477\n80000.0\t246984.278\n30000.0\t63372.757\n55000.0\t95000.0\n17000.0\t97542.952\n35000.0\t173965.01\n50000.0\t173649.015\n150000.0\t1274219.009\n78000.0\t248384.621\n60000.0\t60052.138\n2000.0\t14400.0\n250.0\t56.825\n7000.0\t1310.673\n39200.0\t86758.912\n16000.0\t318.982\n28000.0\t97594.14\n46000.0\t5200.0\n1000.0\t9138.338\n17000.0\t115350.426\n100.0\t95.0\n55000.0\t259207.227\n3730.5\t6294.161\n100000.0\t268426.634\n58000.0\t44000.0\n90000.0\t188133.322\n65000.0\t73.706\n150000.0\t205366.737\n70000.0\t161025.64\n170000.0\t773328.629\n300.0\t40.542\n35000.0\t46216.641\n170000.0\t710644.566\n30000.0\t174600.318\n11000.0\t59520.298\n5000.0\t31724.284\n250000.0\t956019.788\n60000.0\t90565.421\n1000.0\t444.575\n30000.0\t27437.881\n12516.654\t8109.16\n2500.0\t33400.0\n35000.0\t2106.557\n18000.0\t22309.223\n250000.0\t747862.775\n1500.0\t3566.225\n12000.0\t17654.912\n18000.0\t20275.812\n125000.0\t752100.229\n160000.0\t653428.261\n15000.0\t146497.771\n3000.0\t11176.469\n25000.0\t115922.175\n15000.0\t8138.788\n30000.0\t82394.288\n25000.0\t86175.291\n35000.0\t42930.462\n150000.0\t1513528.81\n61000.0\t131940.411\n43000.0\t158674.18\n66000.0\t203277.636\n13200.0\t53830.415\n28000.0\t134402.45\n60000.0\t50549.107\n60000.0\t469160.692\n178000.0\t370541.256\n60000.0\t30800.231\n90000.0\t206172.544\n37000.0\t269994.119\n13000.0\t318000.141\n2500.0\t60141.683\n225.0\t111.3\n145000.0\t521170.825\n35000.0\t112544.58\n35000.0\t17508.518\n13000.0\t18000.0\n50000.0\t80383.29\n20000.0\t12639.297\n5000.0\t15179.302\n18000.0\t10501.938\n46000.0\t122126.687\n30000.0\t62616.646\n26000.0\t51164.106\n17000.0\t71625.195\n140000.0\t268031.828\n4600.0\t23198.652\n175000.0\t857611.174\n95000.0\t543514.353\n5000.0\t55198.285\n16000.0\t5867.686\n23000.0\t47351.251\n25000.0\t74188.937\n13500.0\t19255.873\n9000.0\t6108.72\n70000.0\t154984.035\n22000.0\t24000.0\n73000.0\t349779.543\n55000.0\t192330.738\n165000.0\t675120.017\n85000.0\t288747.895\n100000.0\t103039.258\n2500.0\t6854.611\n13000.0\t1784.763\n5000.0\t44030.246\n33000.0\t9494.789\n4000.0\t2365.467\n15000.0\t31554.855\n13000.0\t68572.378\n3000.0\t89328.627\n190000.0\t209154.322\n80000.0\t473226.958\n18000.0\t99206.215\n28000.0\t8555.008\n7000.0\t12400.0\n22000.0\t15400.0\n120000.0\t167977.596\n11000.0\t62076.141\n190000.0\t1506249.36\n25000.0\t153997.819\n40000.0\t251171.807\n25000.0\t2405.42\n28000.0\t53181.6\n60000.0\t108255.77\n20000.0\t11110.975\n5000.0\t6833.445\n103000.0\t500188.435\n20000.0\t27187.375\n19000.0\t2570.0\n25000.0\t1397.284\n8500.0\t22456.509\n17500.0\t7018.189\n55000.0\t110000.0\n1200.0\t2861.02\n165000.0\t652105.443\n150000.0\t682330.139\n12400.0\t8371.085\n50000.0\t3324.33\n127000.0\t349424.282\n24000.0\t70181.428\n100000.0\t243400.0\n7700.0\t46000.0\n50000.0\t188441.614\n70000.0\t61279.452\n185000.0\t343471.816\n58800.0\t542307.423\n25500.0\t2415.472\n1000.0\t4235.151\n28000.0\t52597.999\n35000.0\t27330.0\n5000.0\t54418.872\n30000.0\t17137.302\n40000.0\t196781.193\n18000.0\t7972.967\n40000.0\t149295.601\n17000.0\t136621.271\n18000.0\t103215.094\n18000.0\t268157.4\n65000.0\t133821.816\n49000.0\t104399.548\n25000.0\t38307.627\n8000.0\t63464.861\n34000.0\t348319.861\n27220.0\t5496.951\n5000.0\t846.704\n25000.0\t28831.145\n70000.0\t17752.94\n75000.0\t108145.109\n22000.0\t43058.898\n22000.0\t15447.154\n12000.0\t100129.872\n140000.0\t150680.864\n50000.0\t83719.388\n14000.0\t233555.708\n100000.0\t93820.758\n245000.0\t880674.609\n15000.0\t151831.537\n250000.0\t873260.194\n2159.28\t10700.0\n9500.0\t7800.0\n40000.0\t67347.013\n61000.0\t369330.363\n60000.0\t30418.56\n74000.0\t1156730.962\n5500.0\t99067.206\n68000.0\t217022.588\n40000.0\t571006.128\n50000.0\t160602.194\n0.01\t0.011\n16000.0\t19682.924\n28000.0\t100654.149\n12500.0\t49002.684\n12000.0\t307166.834\n37000.0\t26250.02\n19000.0\t140752.617\n50000.0\t212902.372\n8000.0\t26049.082\n50000.0\t222809.6\n40000.0\t126069.509\n20000.0\t100525.432\n20000.0\t34077.92\n25000.0\t66980.456\n42000.0\t107670.357\n65000.0\t163442.937\n5000.0\t86362.372\n25000.0\t6.399\n12000.0\t32248.241\n36000.0\t52424.533\n99000.0\t246233.113\n40000.0\t34227.298\n68000.0\t211817.906\n135000.0\t368871.007\n74000.0\t311594.032\n22000.0\t88880.821\n34000.0\t63013.281\n50000.0\t97437.106\n44000.0\t12342.632\n15000.0\t52501.541\n5500.0\t5000.0\n5500.0\t5483.299\n40000.0\t123494.61\n15000.0\t30127.963\n3000.0\t3387.0\n22000.0\t67800.064\n12000.0\t101332.962\n13000.0\t45300.0\n26000.0\t30523.226\n9000.0\t108782.847\n13000.0\t54837.234\n26000.0\t35926.213\n35000.0\t14431.253\n19800.0\t41296.32\n40000.0\t126546.825\n20000.0\t12007.07\n4000.0\t52425.855\n18000.0\t266586.8\n170000.0\t299370.084\n50000.0\t71561.644\n7000.0\t14618.727\n4000.0\t600.896\n5000.0\t103590.271\n8500.0\t38697.217\n14000.0\t12314.651\n3300.0\t64110.728\n6000.0\t32.251\n3300.0\t13092.0\n18000.0\t6212.282\n10000.0\t17.472\n5000.0\t2450.846\n2800.0\t1826.705\n178000.0\t543934.787\n11000.0\t78874.843\n2000.0\t1477.002\n6000.0\t14348.529\n6500.0\t255273.813\n8000.0\t53.086\n10000.0\t7587.485\n5000.0\t10429.707\n18000.0\t25312.387\n9000.0\t21571.189\n55000.0\t203427.584\n15000.0\t632.542\n110000.0\t470490.832\n29000.0\t287506.194\n28000.0\t68896.829\n15000.0\t32556.119\n17000.0\t3758.328\n40000.0\t100000.0\n5000.0\t40100.0\n50100.0\t153962.963\n22500.0\t15520.023\n10000.0\t10835.752\n38000.0\t107597.242\n20000.0\t6420.319\n105000.0\t133718.711\n40000.0\t111811.453\n35000.0\t194564.672\n88000.0\t243637.091\n58000.0\t158162.788\n180000.0\t356743.061\n40000.0\t320170.008\n38000.0\t112343.513\n48000.0\t325771.424\n53000.0\t98837.872\n110000.0\t295238.201\n110000.0\t179246.868\n6000.0\t35401.758\n16000.0\t3442.853\n15000.0\t36869.414\n14800.0\t122513.057\n40000.0\t13644.292\n150000.0\t128388.32\n15000.0\t123726.688\n60000.0\t205754.447\n140000.0\t183345.589\n10000.0\t85978.266\n35000.0\t51680.201\n2000.0\t14674.076\n22000.0\t63647.656\n132000.0\t373552.094\n250000.0\t1153304.495\n35000.0\t140795.793\n100000.0\t94061.311\n8500.0\t43528.634\n20000.0\t43967.255\n44000.0\t155760.117\n30000.0\t84025.816\n20000.0\t66787.908\n13500.0\t187.674\n50000.0\t242786.137\n60000.0\t101134.059\n90000.0\t146936.91\n25000.0\t42972.994\n28000.0\t201634.991\n1000.0\t62882.09\n175000.0\t966550.6\n10000.0\t104303.851\n135000.0\t532950.503\n10000.0\t52882.018\n5000.0\t43884.652\n25000.0\t39171.13\n35000.0\t61181.942\n67000.0\t25037.897\n108000.0\t630161.89\n12000.0\t85512.3\n4000.0\t187.112\n15000.0\t61548.707\n25000.0\t72629.67\n115000.0\t164602.163\n19500.0\t34854.99\n8000.0\t5659.286\n90000.0\t334901.337\n11500.0\t94073.028\n25000.0\t24902.723\n58000.0\t783112.979\n25000.0\t65663.276\n61000.0\t311256.926\n65000.0\t143695.338\n20000.0\t36606.743\n20000.0\t207945.075\n40000.0\t165478.348\n31000.0\t104384.188\n175000.0\t745000.0\n5000.0\t98450.062\n100.0\t42664.41\n38000.0\t109906.372\n65000.0\t121545.703\n50000.0\t69411.37\n80000.0\t52099.09\n6000.0\t11122.09\n7000.0\t1333.124\n3300.0\t45.0\n31500.0\t14708.696\n700.0\t10.508\n18000.0\t88923.251\n50000.0\t216972.543\n27000.0\t93282.604\n11000.0\t61619.773\n7000.0\t573.335\n30000.0\t91709.827\n135000.0\t245623.848\n700.0\t17986.781\n64000.0\t97571.25\n3500.0\t40423.945\n37000.0\t173567.581\n5000.0\t3220.371\n20000.0\t88346.473\n10000.0\t3727.746\n15000.0\t77000.0\n29000.0\t48902.953\n50000.0\t25035.95\n10000.0\t118587.88\n28000.0\t133346.506\n18500.0\t6490.401\n23000.0\t46152.8\n10000.0\t64188.367\n30000.0\t34441.873\n35000.0\t50363.79\n40000.0\t124827.316\n29000.0\t78636.257\n5000.0\t24804.129\n120000.0\t415484.914\n35000.0\t108758.521\n25000.0\t15436.808\n75000.0\t875958.308\n20000.0\t83707.31\n5000.0\t58978.653\n10000.0\t40055.439\n50000.0\t55969.0\n2000.0\t2801.508\n17000.0\t119100.758\n17000.0\t24000.0\n15000.0\t108286.421\n20000.0\t46069.568\n8900.0\t4100.0\n8500.0\t15861.566\n16000.0\t77000.0\n15000.0\t20566.327\n5000.0\t4842.699\n4900.0\t44107.032\n5000.0\t23507.567\n20000.0\t21164.799\n2100.0\t3.33\n36000.0\t156844.753\n4500.0\t32000.0\n20000.0\t183936.074\n68490.0\t193677.158\n130000.0\t554987.477\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=127"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=128"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=129"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=130"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=131"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=132"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=133"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767971_150722297",
+      "id": "paragraph_1796907767971_150722297",
+      "dateCreated": "2026-12-10 13:02:47.971",
+      "dateStarted": "2026-12-10 13:18:58.523",
+      "dateFinished": "2026-12-10 13:18:58.954",
+      "status": "FINISHED"
+    },
+    {
+      "title": "Interprétation · Budget et revenu par film (en milliers)",
+      "text": "%md\n**Lecture du graphique.** En abscisse, le budget. En ordonnée, le revenu. Les deux montants sont en milliers d’unités du CSV.\n\nSur 3 229 films avec deux montants positifs, r = 0,705. Les gros budgets sont associés à des revenus généralement plus élevés, avec une dispersion importante.",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:59.033",
+      "progress": 0,
+      "config": {
+        "title": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<div class=\"markdown-body\">\n<p><strong>Lecture du graphique.</strong> En abscisse, le budget. En ordonnée, le revenu. Les deux montants sont en milliers d’unités du CSV.</p>\n<p>Sur 3 229 films avec deux montants positifs, r = 0,705. Les gros budgets sont associés à des revenus généralement plus élevés, avec une dispersion importante.</p>\n\n</div>"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767971_2101355951",
+      "id": "paragraph_1796907767971_2101355951",
+      "dateCreated": "2026-12-10 13:02:47.971",
+      "dateStarted": "2026-12-10 13:18:59.035",
+      "dateFinished": "2026-12-10 13:18:59.038",
+      "status": "FINISHED"
+    },
+    {
+      "title": "PySpark · Écrire et relire le Parquet du groupe",
+      "text": "%spark.pyspark\n# Conserver le catalogue complet pour que les filtres du dashboard restent disponibles.\n# Les zéros sont préservés ici et filtrés seulement par les analyses concernées.\nparquet_hdfs = \"hdfs://namenode:9000/user/maria_dev/tpnote/movies_prepares\"\nmovies.write.mode(\"overwrite\").parquet(parquet_hdfs)\nmovies_exportes = spark.read.parquet(parquet_hdfs)\nprint(parquet_hdfs)\nafficher(movies_exportes.agg(\n    F.count(\"*\").alias(\"nb_films\"),\n    F.countDistinct(\"id\").alias(\"ids_distincts\"),\n))",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:18:59.139",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "1": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "nb_films": "string",
+                      "ids_distincts": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "hdfs://namenode:9000/user/maria_dev/tpnote/movies_prepares\n"
+          },
+          {
+            "type": "TABLE",
+            "data": "nb_films\tids_distincts\n4803\t4803\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=134"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=135"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=136"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=137"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=138"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767971_812910957",
+      "id": "paragraph_1796907767971_812910957",
+      "dateCreated": "2026-12-10 13:02:47.971",
+      "dateStarted": "2026-12-10 13:18:59.141",
+      "dateFinished": "2026-12-10 13:18:59.961",
+      "status": "FINISHED"
+    },
+    {
+      "title": "PySpark · Vérifier les quatre indicateurs du dashboard",
+      "text": "%spark.pyspark\nnote_valide = F.when((F.col(\"nb_votes\") > 0) & F.col(\"note\").between(0, 10), F.col(\"note\"))\nafficher(movies_exportes.agg(\n    F.count(\"*\").alias(\"nb_films\"),\n    F.sum(F.when(F.col(\"revenu\") > 0, F.col(\"revenu\")).otherwise(0)).alias(\"revenu_total\"),\n    F.round(F.avg(note_valide), 2).alias(\"note_moyenne\"),\n    F.round(F.avg(F.when(F.col(\"duree_min\") > 0, F.col(\"duree_min\"))), 2).alias(\"duree_moyenne_min\"),\n))",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-10 13:19:00.046",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "title": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "table": {
+                  "tableGridState": {},
+                  "tableColumnTypeState": {
+                    "names": {
+                      "nb_films": "string",
+                      "revenu_total": "string",
+                      "note_moyenne": "string",
+                      "duree_moyenne_min": "string"
+                    },
+                    "updated": false
+                  },
+                  "tableOptionSpecHash": "[{\"name\":\"useFilter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable filter for columns\"},{\"name\":\"showPagination\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable pagination for better navigation\"},{\"name\":\"showAggregationFooter\",\"valueType\":\"boolean\",\"defaultValue\":false,\"widget\":\"checkbox\",\"description\":\"Enable a footer for displaying aggregated values\"}]",
+                  "tableOptionValue": {
+                    "useFilter": false,
+                    "showPagination": false,
+                    "showAggregationFooter": false
+                  },
+                  "updated": false,
+                  "initialized": false
+                }
+              },
+              "commonSetting": {}
+            }
+          }
+        },
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "nb_films\trevenu_total\tnote_moyenne\tduree_moyenne_min\n4803\t395097847444\t6.17\t107.66\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=139"
+            },
+            {
+              "jobUrl": "http://8ca69ad8f2b4:4040/jobs/job?id=140"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1796907767972_881527269",
+      "id": "paragraph_1796907767972_881527269",
+      "dateCreated": "2026-12-10 13:02:47.972",
+      "dateStarted": "2026-12-10 13:19:00.048",
+      "dateFinished": "2026-12-10 13:19:00.204",
+      "status": "FINISHED"
+    }
+  ],
+  "name": "Movies – Hive & Spark",
+  "id": "2N9ZK5AEJ",
+  "defaultInterpreterGroup": "spark",
+  "version": "0.11.2",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false
+  },
+  "info": {}
+}

@@ -1,0 +1,6 @@
+Sans filtre | ['4 803', '395 097 847 444', '6,17', '107,66'] | 4 graphiques
+Anglais | ['4 505', '389 587 217 807', '6,14', '107,26'] | 4 graphiques
+Libellé Alfonso Cuarón vérifié sur le graphique
+Anglais et 2009 | ['225', '20 958 456 507', '6,08', '104,19'] | 3 graphiques
+Sélection vide | [] | 0 graphiques
+Export Parquet HDFS = export monté dans Docker | SHA-256 168c26be15ffc929504e19c2e298529fef600430b772a82f76cc98040f4e96bc

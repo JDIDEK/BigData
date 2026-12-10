@@ -1,0 +1,382 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm,headheight=14pt}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+% Palette sobre (monochrome / gris ardoise)
+\definecolor{Ink}{HTML}{1A1A1A}
+\definecolor{Muted}{HTML}{555555}
+\definecolor{RuleGray}{HTML}{CCCCCC}
+\definecolor{LightBg}{HTML}{F8F8F8}
+
+\color{Ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% En-têtes et pieds de page discrets
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{Muted}{Big Data — TP noté 1 : Movies Analytics}}
+\fancyhead[R]{\small\textcolor{Muted}{HDFS · Hive · Spark · Zeppelin · Streamlit}}
+\fancyfoot[L]{\small\textcolor{Muted}{Josselin Didek — 10 décembre 2026}}
+\fancyfoot[R]{\small\textcolor{Muted}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \footrulewidth\hfill}}
+
+% Titres sobres
+\titleformat{\section}
+  {\large\bfseries\color{Ink}}
+  {\thesection.}{0.6em}{}
+  [\vspace{-0.5em}\textcolor{RuleGray}{\rule{\textwidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{Ink}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% Listings sobres
+\lstset{
+  basicstyle=\ttfamily\footnotesize\color{Ink},
+  backgroundcolor=\color{LightBg},
+  frame=single,
+  rulecolor=\color{RuleGray},
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{Muted},
+  breaklines=true,
+  showstringspaces=false,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=6pt,
+  belowskip=6pt
+}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=Ink},
+  textfont={color=Muted},
+  skip=5pt
+}
+
+\begin{document}
+
+% ==================== EN-TÊTE SOBRE ====================
+\thispagestyle{empty}
+\vspace*{0.5cm}
+{\small\textcolor{Muted}{BIG DATA — TP NOTÉ 1}}\\[0.4em]
+{\huge\bfseries Movies Analytics}\\[0.3em]
+{\large\textcolor{Muted}{Pipeline analytique distribué : Hadoop HDFS, Hive SQL, Spark, Zeppelin et Streamlit}}\\[0.8em]
+\textcolor{Ink}{\rule{\textwidth}{0.8pt}}\\[0.5em]
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+  {\small\textbf{Auteur :} Josselin Didek (\texttt{JDIDEK})} & {\small\textbf{Date :} 10 décembre 2026} \\
+  {\small\textbf{Environnement :} Ubuntu Linux / Docker Compose} & {\small\textbf{Dataset :} \texttt{movie\_dataset.csv} (4\,803 films, 24 colonnes)}
+\end{tabularx}
+\vspace{0.3em}
+\textcolor{RuleGray}{\rule{\textwidth}{0.4pt}}
+
+\vspace{0.6em}
+\textbf{Résumé.} Ce rapport présente la mise en œuvre d'une chaîne de traitement Big Data sur un catalogue de 4\,803 films. Les données sont stockées dans Hadoop HDFS 3.4.1, analysées avec Apache Hive 3.1.3 et Apache Spark 3.5.5 via Apache Zeppelin 0.11.2, puis exportées au format Parquet pour alimenter une application décisionnelle Streamlit déployée sous Docker. Les six agrégations analytiques présentent une concordance exacte entre le CSV source, Hive SQL et PySpark, et les indicateurs du tableau de bord concordent avec l'export Spark.
+
+\vspace{0.4em}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+
+% ==================== SECTION 1 ====================
+\section{Architecture Docker et validation HDFS}
+
+\subsection{Architecture de référence}
+Le cluster Hadoop fonctionne sur le réseau Docker \texttt{hadoop-net}. L'application Streamlit est déployée sur un réseau dédié (\texttt{tpnote-movies\_default}) et lit l'export Parquet monté en lecture seule.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={rectangle, rounded corners=2pt, draw=Ink, line width=0.6pt, fill=white, text width=3.5cm, align=center, inner sep=6pt, font=\small},
+  shaded/.style={box, fill=LightBg},
+  arrow/.style={-{Stealth[length=2.2mm]}, semithick, color=Ink}
+]
+  \node[box] (csv) {\textbf{Source CSV}\\\scriptsize\texttt{movies.csv} (4\,803 films)};
+  \node[shaded, right=1.8cm of csv] (hdfs) {\textbf{Hadoop HDFS 3.4.1}\\\scriptsize\texttt{hdfs://namenode:9000}\\\scriptsize 1 DataNode · 0 bloc manquant};
+  \node[box, above right=0.55cm and 1.2cm of hdfs] (hive) {\textbf{Apache Hive 3.1.3}\\\scriptsize\texttt{hiveserver2:10000}\\\scriptsize Table externe \texttt{movies\_raw}};
+  \node[box, below right=0.55cm and 1.2cm of hdfs] (spark) {\textbf{Apache Spark 3.5.5}\\\scriptsize PySpark (\texttt{local[2]})\\\scriptsize Typage \& export Parquet};
+  \node[shaded, right=1.3cm of hive] (zep) {\textbf{Apache Zeppelin 0.11.2}\\\scriptsize\texttt{127.0.0.1:8890}\\\scriptsize 30 paragraphes · 4 graphiques};
+  \node[shaded, right=1.3cm of spark] (stream) {\textbf{Streamlit (Docker)}\\\scriptsize\texttt{127.0.0.1:8501} (healthy)\\\scriptsize Volume \texttt{/app/data} (RO)};
+
+  \draw[arrow] (csv) -- node[above, font=\scriptsize, color=Muted]{\texttt{preparer\_hdfs.sh}} (hdfs);
+  \draw[arrow] (hdfs) |- (hive);
+  \draw[arrow] (hdfs) |- (spark);
+  \draw[arrow] (hive) -- node[above, font=\scriptsize, color=Muted]{JDBC} (zep);
+  \draw[arrow] (spark) -- node[below, font=\scriptsize, color=Muted]{Parquet} (stream);
+  \draw[arrow, dashed] (spark) -- (zep);
+\end{tikzpicture}%
+}
+\caption{Architecture du pipeline Big Data déployé sous Docker.}
+\end{figure}
+
+\subsection{Validation de l'environnement}
+Les contrôles exécutés via \texttt{docker ps}, \texttt{docker network ls} et \texttt{hdfs dfsadmin -report}\\
+(consignés dans \texttt{captures/validation-environnement.txt}) confirment l'état opérationnel de chaque service :
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}llllX@{}}
+\toprule
+\textbf{Conteneur} & \textbf{Image} & \textbf{État} & \textbf{Port publié} & \textbf{Rôle} \\
+\midrule
+\texttt{namenode} & \texttt{hadoop-education:3.4.1} & Up (healthy) & \texttt{127.0.0.1:9870} & Métadonnées HDFS (\texttt{hdfs://namenode:9000}) \\
+\texttt{datanode} & \texttt{hadoop-education:3.4.1} & Up & \texttt{127.0.0.1:9864} & Stockage distribué (1 nœud vivant, 0 bloc manquant) \\
+\texttt{hiveserver2} & \texttt{apache/hive:3.1.3} & Up & \texttt{10000/tcp} (interne) & Moteur Hive SQL (JDBC) \\
+\texttt{zeppelin} & \texttt{education-zeppelin:0.11.2} & Up & \texttt{127.0.0.1:8890} & Notebooks interactifs Hive \& Spark 3.5.5 \\
+\texttt{streamlit} & \texttt{tpnote-movies-streamlit} & Up (healthy) & \texttt{127.0.0.1:8501} & Tableau de bord décisionnel (Parquet RO) \\
+\bottomrule
+\end{tabularx}
+\caption{Services Docker actifs et points d'accès vérifiés.}
+\end{table}
+
+Le script \texttt{preparer\_hdfs.sh} vérifie les empreintes SHA-256 et dépose deux copies dans HDFS : le fichier brut dans \texttt{/user/maria\_dev/datasets/movie\_dataset.csv} (SHA-256 \texttt{3caa26be...}) pour Spark, et une copie normalisée dans \texttt{/user/maria\_dev/datasets/movies\_hive/movie\_dataset.csv} (SHA-256 \texttt{76acffdb...}) pour Hive. Le répertoire \texttt{/user/maria\_dev/tpnote} appartient à l'utilisateur \texttt{zeppelin}.
+
+% ==================== SECTION 2 ====================
+\section{Partie A — Ingestion et contrôle des données Hive}
+
+La base \texttt{movies\_db} et la table externe \texttt{movies\_db.movies\_raw} sont déclarées via \texttt{\%jdbc(hive)} (\texttt{movies\_hive.sql}). Le dossier HDFS cible ne contient que le CSV dédié.
+
+\begin{lstlisting}[language=SQL, caption={Déclaration de la table externe Hive (\texttt{OpenCSVSerde}).}]
+CREATE DATABASE IF NOT EXISTS movies_db;
+
+CREATE EXTERNAL TABLE IF NOT EXISTS movies_db.movies_raw (
+  `index` STRING, budget STRING, genres STRING, homepage STRING, id STRING,
+  keywords STRING, original_language STRING, original_title STRING,
+  overview STRING, popularity STRING, production_companies STRING,
+  production_countries STRING, release_date STRING, revenue STRING,
+  runtime STRING, spoken_languages STRING, status STRING, tagline STRING,
+  title STRING, vote_average STRING, vote_count STRING,
+  `cast` STRING, crew STRING, director STRING
+)
+ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
+STORED AS TEXTFILE
+LOCATION 'hdfs://namenode:9000/user/maria_dev/datasets/movies_hive'
+TBLPROPERTIES ('skip.header.line.count' = '1');
+\end{lstlisting}
+
+\subsection{Contrôle qualité des données}
+\texttt{DESCRIBE} et \texttt{SELECT COUNT(*)} confirment 24 colonnes et \textbf{4\,803 lignes}. Le profilage des valeurs manquantes et des zéros établit les règles de filtrage suivantes :
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lrrX@{}}
+\toprule
+\textbf{Indicateur} & \textbf{Nombre} & \textbf{Part (\%)} & \textbf{Traitement retenu} \\
+\midrule
+Réalisateurs manquants (\texttt{NULL}/vide) & 30 & 0,62\,\% & Exclus des classements par réalisateur \\
+Dates de sortie manquantes & 1 & 0,02\,\% & Exclue de la courbe annuelle (4\,802 films datés) \\
+Durées manquantes / égales à 0 & 2 / 35 & 0,77\,\% & Filtrées (\texttt{runtime > 0}) pour la durée moyenne \\
+Budgets égaux à 0 & 1\,037 & 21,59\,\% & Conservés en Parquet ; filtrés (\texttt{budget > 0}) pour la corrélation \\
+Revenus égaux à 0 & 1\,427 & 29,71\,\% & Conservés en Parquet ; filtrés (\texttt{revenue > 0}) pour les revenus \\
+Films sans vote (\texttt{vote\_count = 0}) & 62 & 1,29\,\% & Exclus de la note moyenne globale \\
+\bottomrule
+\end{tabularx}
+\caption{Audit qualité sur les 4\,803 films de \texttt{movies\_db.movies\_raw}.}
+\end{table}
+
+% ==================== SECTION 3 ====================
+\section{Partie B — Requêtes d'agrégation Hive et comparaison PySpark}
+
+Six requêtes d'agrégation ont été exécutées indépendamment dans Hive SQL et PySpark. Le contrôle automatisé (\texttt{captures/validation-donnees.txt}) confirme une concordance stricte (\texttt{CSV = Hive = Spark}) sur l'ensemble des résultats.
+
+\begin{table}[H]
+\centering
+\small
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \begin{tabularx}{\textwidth}{@{}Xrr@{}}
+  \toprule
+  \textbf{Réalisateur} & \textbf{Revenu total} & \textbf{Films} \\
+  \midrule
+  Steven Spielberg & 9\,147\,393\,164 & 27 \\
+  Peter Jackson & 6\,498\,642\,820 & 9 \\
+  James Cameron & 5\,883\,569\,439 & 7 \\
+  Michael Bay & 5\,832\,524\,638 & 12 \\
+  Christopher Nolan & 4\,227\,483\,234 & 8 \\
+  Chris Columbus & 3\,725\,631\,503 & 9 \\
+  Robert Zemeckis & 3\,590\,622\,002 & 13 \\
+  George Lucas & 3\,339\,113\,893 & 5 \\
+  Tim Burton & 3\,337\,418\,241 & 14 \\
+  Ridley Scott & 3\,189\,557\,997 & 16 \\
+  \bottomrule
+  \end{tabularx}
+  \caption{Top 10 réalisateurs par revenu total.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \begin{tabularx}{\textwidth}{@{}Xrr@{}}
+  \toprule
+  \textbf{Réalisateur} & \textbf{Note / 10} & \textbf{Films} \\
+  \midrule
+  Hayao Miyazaki & 8,05 & 4 \\
+  Sergio Leone & 8,00 & 4 \\
+  Christopher Nolan & 7,80 & 8 \\
+  Frank Darabont & 7,80 & 3 \\
+  Quentin Tarantino & 7,78 & 8 \\
+  Francis Ford Coppola & 7,78 & 5 \\
+  Stanley Kubrick & 7,76 & 5 \\
+  Pete Docter & 7,73 & 3 \\
+  Peter Weir & 7,60 & 3 \\
+  Martin Scorsese & 7,58 & 11 \\
+  \bottomrule
+  \end{tabularx}
+  \caption{Top 10 par note ($\ge 500$ votes, $\ge 3$ films).}
+\end{minipage}
+\end{table}
+
+\textbf{Justification du seuil de votes.} Sans filtrage, des films isolés recevant très peu de votes obtiennent des notes extrêmes non représentatives. Exiger au moins 500 votes par film et au moins 3 films admissibles par réalisateur garantit la robustesse statistique du classement.
+
+\textbf{Autres agrégations :}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{Films par année :} 4\,802 films datés entre 1916 et 2017, avec un pic en 2009 (247 films).
+  \item \textbf{Durée moyenne par langue :} 107,26 min en anglais (4\,471 films), 105,11 min en français (70 films), 109,09 min en espagnol (32 films) et 146,33 min en hindi (18 films).
+  \item \textbf{Top films par popularité :} \textit{Minions} (875,58), \textit{Interstellar} (724,25), \textit{Deadpool} (514,57), \textit{Guardians of the Galaxy} (481,10) et \textit{Mad Max: Fury Road} (434,28).
+  \item \textbf{Répartition des langues :} 37 langues recensées, dominées par l'anglais (4\,505 films, soit 93,8\,\%).
+\end{itemize}
+
+% ==================== SECTION 4 ====================
+\section{Partie C — Traitements PySpark et export Parquet}
+
+Sous Zeppelin (\texttt{\%spark.pyspark}, Spark 3.5.5 en mode \texttt{local[2]}), le script \texttt{movies\_pyspark.py} lit le CSV brut dans HDFS avec schéma explicite, option \texttt{multiLine=True} et mode \texttt{FAILFAST}. Les 11 colonnes utiles sont typées (\texttt{long}, \texttt{date}, \texttt{decimal(6,2)}, \texttt{decimal(4,2)}, \texttt{int}) et mises en cache.
+
+Sur les \textbf{3\,229 films} disposant d'un budget et d'un revenu strictement positifs, la corrélation de Pearson vaut $r = 0{,}705$, traduisant une association linéaire positive marquée entre investissement et recettes.
+
+Le DataFrame complet (4\,803 lignes, 4\,803 identifiants distincts) est exporté au format Parquet dans :
+\begin{center}
+\texttt{hdfs://namenode:9000/user/maria\_dev/tpnote/movies\_prepares}
+\end{center}
+Les zéros sont conservés dans le Parquet afin de préserver l'intégralité du catalogue pour les filtres du dashboard. L'empreinte SHA-256 du fichier \texttt{part-00000-*.snappy.parquet} est identique entre HDFS et le volume Docker (\texttt{168c26be...}).
+
+% ==================== SECTION 5 ====================
+\section{Partie D — Visualisations Zeppelin et interprétations}
+
+La note \texttt{Movies-Hive-Spark.zeppelin.json} regroupe 30 paragraphes exécutés avec succès, dont les quatre visualisations demandées accompagnées de leurs titres, axes/légendes et interprétations :
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+\textbf{Graphique} & \textbf{Axes / Légende} & \textbf{Interprétation} \\
+\midrule
+Barres (Réalisateurs) & Réalisateur vs Note / 10 & Hayao Miyazaki (8,05) et Sergio Leone (8,00) devancent Christopher Nolan (7,80). \\
+Courbe (Sorties) & Année vs Nombre de films & Forte hausse à partir des années 1990, pic à 247 films en 2009. \\
+Secteurs (Langues) & Langue (Top 5 + Autres) & L'anglais représente 93,8\,\% ; 32 langues rares regroupées dans « Autres » (142 films). \\
+Nuage (Budget/Revenu) & Budget vs Revenu (milliers) & 3\,229 points affichés (\texttt{maxResult=5000}) ; association positive ($r = 0{,}705$). \\
+\bottomrule
+\end{tabularx}
+\caption{Synthèse des quatre visualisations construites dans Zeppelin.}
+\end{table}
+
+% ==================== SECTION 6 ====================
+\section{Partie E — Application Streamlit et déploiement Docker}
+
+L'application (\texttt{movies-streamlit/}) utilise Streamlit 1.41.1, Pandas 2.2.3, PyArrow 18.1.0 et Plotly 5.24.1. Elle charge directement les fichiers \texttt{part-*.parquet} depuis le volume monté en lecture seule (\texttt{./data:/app/data:ro}).
+
+\subsection{Déploiement et validation des KPI}
+Le conteneur \texttt{tpnote-movies-streamlit-1} démarre sur \texttt{0.0.0.0:8501} (publié sur \texttt{127.0.0.1:8501}) avec un contrôle de santé sur \texttt{/\_stcore/health}.
+
+\begin{figure}[H]
+\centering
+\fcolorbox{RuleGray}{white}{\includegraphics[width=0.96\textwidth]{captures/docker-compose-ps.png}}
+\caption{Sortie de \texttt{docker compose ps} confirmant l'état \textit{healthy} du service Streamlit.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+\textbf{Filtre testé} & \textbf{Films} & \textbf{Revenu total} & \textbf{Note moy. / 10} & \textbf{Durée moy. (min)} \\
+\midrule
+Tous les films (concordance Spark) & 4\,803 & 395\,097\,847\,444 & 6,17 & 107,66 \\
+Langue : Anglais (\texttt{en}) & 4\,505 & 389\,587\,217\,807 & 6,14 & 107,26 \\
+Langue : Anglais (\texttt{en}) + Année : 2009 & 225 & 20\,958\,456\,507 & 6,08 & 104,19 \\
+Sélection vide & 0 & \multicolumn{3}{c}{\textit{Message explicite affiché sans erreur}} \\
+\bottomrule
+\end{tabularx}
+\caption{Concordance des KPI Streamlit selon les filtres interactifs.}
+\end{table}
+
+\subsection{Captures avant et après filtrage}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.485\textwidth}
+  \centering
+  \fcolorbox{RuleGray}{white}{\includegraphics[width=\textwidth]{captures/dashboard-sans-filtre.jpg}}
+  \caption{Vue globale sans filtre (4\,803 films).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.485\textwidth}
+  \centering
+  \fcolorbox{RuleGray}{white}{\includegraphics[width=\textwidth]{captures/graphiques-sans-filtre.jpg}}
+  \caption{Quatre graphiques Plotly sans filtre.}
+\end{subfigure}
+\caption{Application Streamlit avant application d'un filtre.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.485\textwidth}
+  \centering
+  \fcolorbox{RuleGray}{white}{\includegraphics[width=\textwidth]{captures/dashboard-filtre-anglais.jpg}}
+  \caption{Vue filtrée sur \textit{Anglais (en)} (4\,505 films).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.485\textwidth}
+  \centering
+  \fcolorbox{RuleGray}{white}{\includegraphics[width=\textwidth]{captures/graphiques-filtre-anglais.jpg}}
+  \caption{Graphiques réactifs après filtre \textit{Anglais (en)}.}
+\end{subfigure}
+\caption{Application Streamlit après application du filtre \textit{Langue originale = Anglais (en)}.}
+\end{figure}
+
+% ==================== SECTION 7 ====================
+\section{Difficultés rencontrées et solutions}
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=3pt]
+  \item \textbf{Champs multilignes dans Hive :} trois résumés du CSV contiennent des sauts de ligne internes incompatibles avec \texttt{OpenCSVSerde}. \textit{Solution :} \texttt{preparer\_hdfs.sh} génère une copie dédiée (\texttt{movies\_hive/}) remplaçant ces sauts de ligne par des espaces, tandis que Spark lit le CSV brut avec \texttt{multiLine=True}.
+  \item \textbf{Limite d'affichage Zeppelin :} la limite par défaut de 1\,000 lignes tronquait le nuage de points. \textit{Solution :} réglage de \texttt{zeppelin.spark.maxResult=5000} pour afficher les 3\,229 points.
+  \item \textbf{Parité d'arrondi Spark / Pandas :} l'arrondi binaire Python peut diverger de \texttt{ROUND} en SQL/Spark. \textit{Solution :} calcul des moyennes en \texttt{Decimal} avec \texttt{ROUND\_HALF\_UP} dans \texttt{app.py}.
+  \item \textbf{Séquences Unicode échappées :} les noms contenant \texttt{\textbackslash uXXXX} (ex. \textit{Alfonso Cuarón}) sont décodés uniquement à l'affichage dans Plotly, après agrégation.
+\end{enumerate}
+
+% ==================== SECTION 8 ====================
+\section{Reproductibilité et actualisation des données}
+
+Démarrage du tableau de bord à partir du Parquet livré (depuis \texttt{TPNOTE/}) :
+\begin{lstlisting}[language=bash]
+cd movies-streamlit
+docker compose up -d --build --wait
+docker compose ps
+curl -f http://127.0.0.1:8501/_stcore/health
+\end{lstlisting}
+
+Pour actualiser les données lorsque HDFS évolue : rejouer le paragraphe Parquet dans Zeppelin, récupérer le répertoire avec \texttt{hdfs dfs -get} puis \texttt{docker cp}, vérifier \texttt{\_SUCCESS} et \texttt{part-*.parquet}, sauvegarder l'ancien dossier hors de \texttt{data/}, remplacer \texttt{data/movies\_prepares} et exécuter \texttt{docker compose restart streamlit} (procédure détaillée dans \texttt{README.md}).
+
+\end{document}

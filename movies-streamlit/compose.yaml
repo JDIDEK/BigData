@@ -1,0 +1,25 @@
+name: tpnote-movies
+
+services:
+  streamlit:
+    build: .
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - type: bind
+        source: ./data
+        target: /app/data
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      STREAMLIT_THEME_BASE: light
+      STREAMLIT_THEME_PRIMARY_COLOR: '#00786E'
+      STREAMLIT_THEME_BACKGROUND_COLOR: '#F6F8FC'
+      STREAMLIT_THEME_SECONDARY_BACKGROUND_COLOR: '#E8EDF5'
+      STREAMLIT_THEME_TEXT_COLOR: '#17283D'
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

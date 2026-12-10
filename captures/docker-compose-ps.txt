@@ -1,0 +1,2 @@
+NAME                        IMAGE                     COMMAND                  SERVICE     CREATED         STATUS                   PORTS
+tpnote-movies-streamlit-1   tpnote-movies-streamlit   "streamlit run app.p…"   streamlit   6 seconds ago   Up 5 seconds (healthy)   127.0.0.1:8501->8501/tcp
